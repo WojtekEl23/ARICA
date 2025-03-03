@@ -39,3 +39,27 @@ sysinfo.txt
 # Crashlytics generated file
 Assets/StreamingAssets/crashlytics-build.properties
 
+# Ignore Unity logs
+Logs/
+
+# User-specific settings files
+*.prefs
+
+# Unity Package Manager
+.npm/
+.yarn/
+.pnp/
+
+# Asset Bundles
+*.bundle
+
+# Unity Cloud Build / CI
+.unitycloud/
+
+# Unity Package Manager lock files
+package-lock.json
+
+# IDE specific files
+.idea/
+*.sublime-workspace
+*.sublime-project
