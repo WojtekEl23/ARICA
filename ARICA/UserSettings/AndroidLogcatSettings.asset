@@ -3,7 +3,7 @@
     "m_SelectedProcess": {
         "deviceId": "RF8N82H62RX",
         "name": "com.unity.template.ar_mobile",
-        "processId": 27212,
+        "processId": 25315,
         "exited": false
     },
     "m_SelectedPriority": 0,
@@ -204,6 +204,30 @@
             "deviceId": "RF8N82H62RX",
             "name": "com.unity.template.ar_mobile",
             "processId": 27212,
+            "exited": false
+        },
+        {
+            "deviceId": "RF8N82H62RX",
+            "name": "com.unity.template.ar_mobile",
+            "processId": 2188,
+            "exited": false
+        },
+        {
+            "deviceId": "RF8N82H62RX",
+            "name": "com.unity.template.ar_mobile",
+            "processId": 2486,
+            "exited": false
+        },
+        {
+            "deviceId": "RF8N82H62RX",
+            "name": "com.unity.template.ar_mobile",
+            "processId": 13578,
+            "exited": false
+        },
+        {
+            "deviceId": "RF8N82H62RX",
+            "name": "com.unity.template.ar_mobile",
+            "processId": 25315,
             "exited": false
         }
     ],
