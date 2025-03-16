@@ -3,7 +3,7 @@
     "m_SelectedProcess": {
         "deviceId": "RF8N82H62RX",
         "name": "com.unity.template.ar_mobile",
-        "processId": 25315,
+        "processId": 9596,
         "exited": false
     },
     "m_SelectedPriority": 0,
@@ -228,6 +228,12 @@
             "deviceId": "RF8N82H62RX",
             "name": "com.unity.template.ar_mobile",
             "processId": 25315,
+            "exited": false
+        },
+        {
+            "deviceId": "RF8N82H62RX",
+            "name": "com.unity.template.ar_mobile",
+            "processId": 9596,
             "exited": false
         }
     ],
