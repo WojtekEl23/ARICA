@@ -162,27 +162,13 @@ namespace UnityEngine.XR.Interaction.Toolkit.Samples.StarterAssets
                 visualizationTrans.rotation = spawnedObject.transform.rotation;
             }
 
-            // Ensure the spawned object is interactable
-            AddManipulationComponents(spawnedObject);
+        
 
             objectSpawned?.Invoke(spawnedObject);
             return true;
         }
 
 
-        void AddManipulationComponents(GameObject obj)
-        {
-            var grabInteractable = obj.AddComponent<XRGrabInteractable>();
-            grabInteractable.movementType = XRBaseInteractable.MovementType.Instantaneous;
-        }
 
-        public void DestroySpawnedObject()
-        {
-            if (spawnedObject != null)
-            {
-                Destroy(spawnedObject);
-                spawnedObject = null;
-            }
-        }
     }
 }
