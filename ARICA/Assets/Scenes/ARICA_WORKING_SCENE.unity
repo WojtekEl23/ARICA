@@ -6148,6 +6148,21 @@ PrefabInstance:
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
       value: UnityEngine.Object, UnityEngine
       objectReference: {fileID: 0}
+    - target: {fileID: 1104584307234994403, guid: d2edbb39db606e54087cbc7bd1ba3235,
+        type: 3}
+      propertyPath: m_Color.b
+      value: 0.050980415
+      objectReference: {fileID: 0}
+    - target: {fileID: 1104584307234994403, guid: d2edbb39db606e54087cbc7bd1ba3235,
+        type: 3}
+      propertyPath: m_Color.g
+      value: 0.9607843
+      objectReference: {fileID: 0}
+    - target: {fileID: 1104584307234994403, guid: d2edbb39db606e54087cbc7bd1ba3235,
+        type: 3}
+      propertyPath: m_Color.r
+      value: 0.9495534
+      objectReference: {fileID: 0}
     - target: {fileID: 2340969959361457531, guid: d2edbb39db606e54087cbc7bd1ba3235,
         type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
