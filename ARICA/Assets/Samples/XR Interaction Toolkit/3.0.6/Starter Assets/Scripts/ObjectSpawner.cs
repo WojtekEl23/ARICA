@@ -112,10 +112,10 @@ namespace UnityEngine.XR.Interaction.Toolkit.Samples.StarterAssets
         public event Action<GameObject> objectSpawned;
 
         [Header("UI Elements")]
-        [SerializeField] private GameObject uiCanvasPrefab; // Assign your UI Canvas prefab
+        [SerializeField] private GameObject uiCanvasPrefab; 
         [SerializeField] private Toggle showInfoButtonToggle;
-        [SerializeField] private GameObject infoPanel; // Assign the UI panel in the inspector
-        [SerializeField] private Text infoText; // Assign the Text UI element
+        [SerializeField] private GameObject infoPanel; 
+        [SerializeField] private Text infoText; 
         [SerializeField] private Image InfoImage;
         [SerializeField] private Sprite HospitalImage;
         [SerializeField] private Sprite DataImage;
@@ -130,7 +130,7 @@ namespace UnityEngine.XR.Interaction.Toolkit.Samples.StarterAssets
 
 
 
-        private GameObject spawnedObject; // Store reference to the spawned object
+        private GameObject spawnedObject; 
         private GameObject spawnedCanvas;
 
         void Awake()
@@ -186,12 +186,12 @@ namespace UnityEngine.XR.Interaction.Toolkit.Samples.StarterAssets
             if (uiCanvasPrefab != null)
             {
                 spawnedCanvas = Instantiate(uiCanvasPrefab, spawnedObject.transform);
-                spawnedCanvas.transform.localPosition = new Vector3(-0.2f, 0.5f, -0.2f); // Adjust height
-                spawnedCanvas.transform.localScale = Vector3.one * 0.01f; // Fix UI scaling
+                spawnedCanvas.transform.localPosition = new Vector3(-0.2f, 0.5f, -0.2f); 
+                spawnedCanvas.transform.localScale = Vector3.one * 0.01f; 
 
-                // Make the UI always face the camera
+                
                 spawnedCanvas.transform.LookAt(m_CameraToFace.transform);
-                spawnedCanvas.transform.Rotate(0, 180, 0); // Adjust rotation
+                spawnedCanvas.transform.Rotate(0, 180, 0); 
 
                 Button infoButton = spawnedCanvas.GetComponentInChildren<Button>();
                 if (infoButton != null)
@@ -232,10 +232,10 @@ namespace UnityEngine.XR.Interaction.Toolkit.Samples.StarterAssets
         {
             if (infoPanel != null)
             {
-                infoPanel.SetActive(true);  // Show the panel
+                infoPanel.SetActive(true);  
                 
 
-                // Update text and image based on button clicked
+                
                 switch (buttonNumber)
                 {
                     case 1:
