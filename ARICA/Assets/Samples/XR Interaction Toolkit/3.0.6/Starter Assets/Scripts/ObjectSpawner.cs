@@ -117,6 +117,9 @@ namespace UnityEngine.XR.Interaction.Toolkit.Samples.StarterAssets
         [SerializeField] private Text infoText; // Assign the Text UI element
         [SerializeField] private Image InfoImage;
         [SerializeField] private Sprite HospitalImage;
+        [SerializeField] private Sprite DataImage;
+        [SerializeField] private Sprite RenewableImage;
+        [SerializeField] private Sprite BatteryImage;
         [SerializeField] private GameObject otherButton1;
         [SerializeField] private GameObject otherButton2;
         [SerializeField] private GameObject HospitalButton;
@@ -261,6 +264,86 @@ namespace UnityEngine.XR.Interaction.Toolkit.Samples.StarterAssets
                         else
                             Debug.LogError(" BatteryButton is not assigned!");
                         break;
+                    case 2:
+                        infoText.text = "The model powers the hospital, once each power source has run out. The hospital backup generator will then activate. This generator only provides 30 minutes of use and after the 30 minutes it will run out of energy";
+                        InfoImage.sprite = RenewableImage;
+                        InfoImage.gameObject.SetActive(true);
+
+                        if (HospitalButton != null)
+                            HospitalButton.SetActive(false);
+
+                        else
+                            Debug.LogError("HospitalButton is not assigned!");
+
+                        if (DataButton != null)
+                            DataButton.SetActive(false);
+                        else
+                            Debug.LogError("DataButton is not assigned!");
+
+                        if (RenewableButton != null)
+                            RenewableButton.SetActive(false);
+                        else
+                            Debug.LogError("RenewableButton is not assigned!");
+
+                        if (BatteryButton != null)
+                            BatteryButton.SetActive(false);
+                        else
+                            Debug.LogError(" BatteryButton is not assigned!");
+                        break;
+                    case 3:
+                        infoText.text = "The model powers the hospital, once each power source has run out. The hospital backup generator will then activate. This generator only provides 30 minutes of use and after the 30 minutes it will run out of energy";
+                        InfoImage.sprite = DataImage;
+                        InfoImage.gameObject.SetActive(true);
+
+                        if (HospitalButton != null)
+                            HospitalButton.SetActive(false);
+
+                        else
+                            Debug.LogError("HospitalButton is not assigned!");
+
+                        if (DataButton != null)
+                            DataButton.SetActive(false);
+                        else
+                            Debug.LogError("DataButton is not assigned!");
+
+                        if (RenewableButton != null)
+                            RenewableButton.SetActive(false);
+                        else
+                            Debug.LogError("RenewableButton is not assigned!");
+
+                        if (BatteryButton != null)
+                            BatteryButton.SetActive(false);
+                        else
+                            Debug.LogError(" BatteryButton is not assigned!");
+                        
+                        break;
+                    case 4:
+                        infoText.text = "The model powers the hospital, once each power source has run out. The hospital backup generator will then activate. This generator only provides 30 minutes of use and after the 30 minutes it will run out of energy";
+                        InfoImage.sprite = BatteryImage;
+                        InfoImage.gameObject.SetActive(true);
+
+                        if (HospitalButton != null)
+                            HospitalButton.SetActive(false);
+
+                        else
+                            Debug.LogError("HospitalButton is not assigned!");
+
+                        if (DataButton != null)
+                            DataButton.SetActive(false);
+                        else
+                            Debug.LogError("DataButton is not assigned!");
+
+                        if (RenewableButton != null)
+                            RenewableButton.SetActive(false);
+                        else
+                            Debug.LogError("RenewableButton is not assigned!");
+
+                        if (BatteryButton != null)
+                            BatteryButton.SetActive(false);
+                        else
+                            Debug.LogError(" BatteryButton is not assigned!");
+                        break;
+
                 }
             }
         }
