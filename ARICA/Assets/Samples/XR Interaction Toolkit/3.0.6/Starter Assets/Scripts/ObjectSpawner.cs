@@ -115,9 +115,14 @@ namespace UnityEngine.XR.Interaction.Toolkit.Samples.StarterAssets
         [SerializeField] private GameObject uiCanvasPrefab; // Assign your UI Canvas prefab
         [SerializeField] private GameObject infoPanel; // Assign the UI panel in the inspector
         [SerializeField] private Text infoText; // Assign the Text UI element
-        [SerializeField] private Image infoImage;
+        [SerializeField] private Image InfoImage;
+        [SerializeField] private Sprite HospitalImage;
         [SerializeField] private GameObject otherButton1;
         [SerializeField] private GameObject otherButton2;
+        [SerializeField] private GameObject HospitalButton;
+        [SerializeField] private GameObject DataButton;
+        [SerializeField] private GameObject RenewableButton;
+        [SerializeField] private GameObject BatteryButton;
 
 
 
@@ -205,12 +210,13 @@ namespace UnityEngine.XR.Interaction.Toolkit.Samples.StarterAssets
         {
             if (infoPanel != null && infoText != null)
             {
+                InfoImage.gameObject.SetActive(false);
                 infoPanel.SetActive(true);
                 Debug.Log("Info Panel Activated");
 
                 if (otherButton1 != null) otherButton1.gameObject.SetActive(false);
                 if (otherButton2 != null) otherButton2.gameObject.SetActive(false);
-                infoImage.gameObject.SetActive(true);
+                
             }
             else
             {
@@ -218,10 +224,74 @@ namespace UnityEngine.XR.Interaction.Toolkit.Samples.StarterAssets
             }
         }
 
+        public void OpenDetailPanel(int buttonNumber)
+        {
+            if (infoPanel != null)
+            {
+                infoPanel.SetActive(true);  // Show the panel
+                
+
+                // Update text and image based on button clicked
+                switch (buttonNumber)
+                {
+                    case 1:
+                        
+                        infoText.text = "The model powers the hospital, once each power source has run out. The hospital backup generator will then activate. This generator only provides 30 minutes of use and after the 30 minutes it will run out of energy";
+                        InfoImage.sprite = HospitalImage;
+                        InfoImage.gameObject.SetActive(true);
+
+                        if (HospitalButton != null)
+                            HospitalButton.SetActive(false);
+                            
+                        else
+                            Debug.LogError("HospitalButton is not assigned!");
+
+                        if (DataButton != null)
+                            DataButton.SetActive(false);
+                        else
+                            Debug.LogError("DataButton is not assigned!");
+
+                        if (RenewableButton != null)
+                            RenewableButton.SetActive(false);
+                        else
+                            Debug.LogError("RenewableButton is not assigned!");
+
+                        if (BatteryButton != null)
+                            BatteryButton.SetActive(false);
+                        else
+                            Debug.LogError(" BatteryButton is not assigned!");
+                        break;
+                }
+            }
+        }
+
         public void CloseInfoPanel()
         {
             if (infoPanel != null)
                 infoPanel.SetActive(false);
+            infoText.text = "";
+            InfoImage.sprite = null;
+            if (HospitalButton != null)
+                HospitalButton.SetActive(true);
+
+            else
+                Debug.LogError("HospitalButton is not assigned!");
+
+            if (DataButton != null)
+                DataButton.SetActive(true);
+            else
+                Debug.LogError("DataButton is not assigned!");
+
+            if (RenewableButton != null)
+                RenewableButton.SetActive(true);
+            else
+                Debug.LogError("RenewableButton is not assigned!");
+
+            if (BatteryButton != null)
+                BatteryButton.SetActive(true);
+            else
+                Debug.LogError(" BatteryButton is not assigned!");
+            
             if (otherButton1 != null) otherButton1.gameObject.SetActive(true);
             if (otherButton2 != null) otherButton2.gameObject.SetActive(true);
 
