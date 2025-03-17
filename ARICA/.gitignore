@@ -13,6 +13,10 @@
 **/[Ll]ogs/
 **/[Uu]ser[Ss]ettings/
 
+# Ignore .utmp and Logs folders
+**/.utmp/
+**/Logs/
+
 # MemoryCaptures can get excessive in size.
 # They also could contain extremely sensitive data
 **/[Mm]emoryCaptures/
