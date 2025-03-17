@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using UnityEngine.XR.Interaction.Toolkit.Utilities;
 using UnityEngine.XR.Interaction.Toolkit;
 using UnityEngine.XR.Interaction.Toolkit.Interactables;
+using UnityEngine.UI;
 
 namespace UnityEngine.XR.Interaction.Toolkit.Samples.StarterAssets
 {
@@ -110,7 +111,16 @@ namespace UnityEngine.XR.Interaction.Toolkit.Samples.StarterAssets
 
         public event Action<GameObject> objectSpawned;
 
+        [Header("UI Elements")]
+        [SerializeField] private GameObject uiCanvasPrefab; // Assign your UI Canvas prefab
+        [SerializeField] private GameObject infoPanel; // Assign the UI panel in the inspector
+        [SerializeField] private Text infoText; // Assign the Text UI element
+        [SerializeField] private GameObject otherButton1;
+       
+
+
         private GameObject spawnedObject; // Store reference to the spawned object
+        private GameObject spawnedCanvas;
 
         void Awake()
         {
@@ -162,13 +172,56 @@ namespace UnityEngine.XR.Interaction.Toolkit.Samples.StarterAssets
                 visualizationTrans.rotation = spawnedObject.transform.rotation;
             }
 
-        
+            if (uiCanvasPrefab != null)
+            {
+                spawnedCanvas = Instantiate(uiCanvasPrefab, spawnedObject.transform);
+                spawnedCanvas.transform.localPosition = new Vector3(-0.2f, 0.5f, -0.2f); // Adjust height
+                spawnedCanvas.transform.localScale = Vector3.one * 0.01f; // Fix UI scaling
+
+                // Make the UI always face the camera
+                spawnedCanvas.transform.LookAt(m_CameraToFace.transform);
+                spawnedCanvas.transform.Rotate(0, 180, 0); // Adjust rotation
+
+                Button infoButton = spawnedCanvas.GetComponentInChildren<Button>();
+                if (infoButton != null)
+                {
+                    infoButton.onClick.AddListener(() => ShowModelInfo(spawnedObject));
+                   
+                    
+                    
+                }
+            }
+
+
+
 
             objectSpawned?.Invoke(spawnedObject);
             return true;
         }
 
+        void ShowModelInfo(GameObject model)
+        {
+            if (infoPanel != null && infoText != null)
+            {
+                infoPanel.SetActive(true);
+                Debug.Log("Info Panel Activated");
 
+                if (otherButton1 != null) otherButton1.gameObject.SetActive(false);
+             
+            }
+            else
+            {
+                Debug.LogError("infoPanel or infoText is not assigned in the Inspector!");
+            }
+        }
+
+        public void CloseInfoPanel()
+        {
+            if (infoPanel != null)
+                infoPanel.SetActive(false);
+            if (otherButton1 != null) otherButton1.gameObject.SetActive(true);
+         
+        }
 
     }
 }

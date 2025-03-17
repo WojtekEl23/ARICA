@@ -1,9 +1,9 @@
 {
-    "m_SelectedDeviceId": "RF8N82H62RX",
+    "m_SelectedDeviceId": "RF8M21H0DAM",
     "m_SelectedProcess": {
-        "deviceId": "RF8N82H62RX",
+        "deviceId": "RF8M21H0DAM",
         "name": "com.unity.template.ar_mobile",
-        "processId": 9596,
+        "processId": 1598,
         "exited": false
     },
     "m_SelectedPriority": 0,
@@ -234,6 +234,12 @@
             "deviceId": "RF8N82H62RX",
             "name": "com.unity.template.ar_mobile",
             "processId": 9596,
+            "exited": false
+        },
+        {
+            "deviceId": "RF8M21H0DAM",
+            "name": "com.unity.template.ar_mobile",
+            "processId": 1598,
             "exited": false
         }
     ],
