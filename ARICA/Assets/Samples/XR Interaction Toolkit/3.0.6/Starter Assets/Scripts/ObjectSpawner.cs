@@ -113,6 +113,7 @@ namespace UnityEngine.XR.Interaction.Toolkit.Samples.StarterAssets
 
         [Header("UI Elements")]
         [SerializeField] private GameObject uiCanvasPrefab; // Assign your UI Canvas prefab
+        [SerializeField] private Toggle showInfoButtonToggle;
         [SerializeField] private GameObject infoPanel; // Assign the UI panel in the inspector
         [SerializeField] private Text infoText; // Assign the Text UI element
         [SerializeField] private Image InfoImage;
@@ -378,6 +379,21 @@ namespace UnityEngine.XR.Interaction.Toolkit.Samples.StarterAssets
             if (otherButton1 != null) otherButton1.gameObject.SetActive(true);
             if (otherButton2 != null) otherButton2.gameObject.SetActive(true);
 
+        }
+
+        public void ToggleInfoButton(bool isOn)
+        {
+            if (spawnedCanvas != null)
+                spawnedCanvas.SetActive(isOn);
+        }
+
+        void Start()
+        {
+            
+            if (showInfoButtonToggle != null)
+            {
+                showInfoButtonToggle.onValueChanged.AddListener(ToggleInfoButton);
+            }
         }
 
     }
