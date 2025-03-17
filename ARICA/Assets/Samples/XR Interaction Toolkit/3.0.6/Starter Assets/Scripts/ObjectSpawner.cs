@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using UnityEngine.XR.Interaction.Toolkit.Utilities;
 using UnityEngine.XR.Interaction.Toolkit;
 using UnityEngine.XR.Interaction.Toolkit.Interactables;
+using UnityEngine.UI;
 
 namespace UnityEngine.XR.Interaction.Toolkit.Samples.StarterAssets
 {
@@ -110,7 +111,27 @@ namespace UnityEngine.XR.Interaction.Toolkit.Samples.StarterAssets
 
         public event Action<GameObject> objectSpawned;
 
-        private GameObject spawnedObject; // Store reference to the spawned object
+        [Header("UI Elements")]
+        [SerializeField] private GameObject uiCanvasPrefab; 
+        [SerializeField] private Toggle showInfoButtonToggle;
+        [SerializeField] private GameObject infoPanel; 
+        [SerializeField] private Text infoText; 
+        [SerializeField] private Image InfoImage;
+        [SerializeField] private Sprite HospitalImage;
+        [SerializeField] private Sprite DataImage;
+        [SerializeField] private Sprite RenewableImage;
+        [SerializeField] private Sprite BatteryImage;
+        [SerializeField] private GameObject otherButton1;
+        [SerializeField] private GameObject otherButton2;
+        [SerializeField] private GameObject HospitalButton;
+        [SerializeField] private GameObject DataButton;
+        [SerializeField] private GameObject RenewableButton;
+        [SerializeField] private GameObject BatteryButton;
+
+
+
+        private GameObject spawnedObject; 
+        private GameObject spawnedCanvas;
 
         void Awake()
         {
@@ -162,13 +183,218 @@ namespace UnityEngine.XR.Interaction.Toolkit.Samples.StarterAssets
                 visualizationTrans.rotation = spawnedObject.transform.rotation;
             }
 
-        
+            if (uiCanvasPrefab != null)
+            {
+                spawnedCanvas = Instantiate(uiCanvasPrefab, spawnedObject.transform);
+                spawnedCanvas.transform.localPosition = new Vector3(-0.2f, 0.5f, -0.2f); 
+                spawnedCanvas.transform.localScale = Vector3.one * 0.01f; 
+
+                
+                spawnedCanvas.transform.LookAt(m_CameraToFace.transform);
+                spawnedCanvas.transform.Rotate(0, 180, 0); 
+
+                Button infoButton = spawnedCanvas.GetComponentInChildren<Button>();
+                if (infoButton != null)
+                {
+                    infoButton.onClick.AddListener(() => ShowModelInfo(spawnedObject));
+
+
+
+                }
+            }
+
+
+
 
             objectSpawned?.Invoke(spawnedObject);
             return true;
         }
 
+        void ShowModelInfo(GameObject model)
+        {
+            if (infoPanel != null && infoText != null)
+            {
+                InfoImage.gameObject.SetActive(false);
+                infoPanel.SetActive(true);
+                Debug.Log("Info Panel Activated");
 
+                if (otherButton1 != null) otherButton1.gameObject.SetActive(false);
+                if (otherButton2 != null) otherButton2.gameObject.SetActive(false);
+                
+            }
+            else
+            {
+                Debug.LogError("infoPanel or infoText is not assigned in the Inspector!");
+            }
+        }
+
+        public void OpenDetailPanel(int buttonNumber)
+        {
+            if (infoPanel != null)
+            {
+                infoPanel.SetActive(true);  
+                
+
+                
+                switch (buttonNumber)
+                {
+                    case 1:
+                        
+                        infoText.text = "The model powers the hospital, once each power source has run out. The hospital backup generator will then activate. This generator only provides 30 minutes of use and after the 30 minutes it will run out of energy";
+                        InfoImage.sprite = HospitalImage;
+                        InfoImage.gameObject.SetActive(true);
+
+                        if (HospitalButton != null)
+                            HospitalButton.SetActive(false);
+                            
+                        else
+                            Debug.LogError("HospitalButton is not assigned!");
+
+                        if (DataButton != null)
+                            DataButton.SetActive(false);
+                        else
+                            Debug.LogError("DataButton is not assigned!");
+
+                        if (RenewableButton != null)
+                            RenewableButton.SetActive(false);
+                        else
+                            Debug.LogError("RenewableButton is not assigned!");
+
+                        if (BatteryButton != null)
+                            BatteryButton.SetActive(false);
+                        else
+                            Debug.LogError(" BatteryButton is not assigned!");
+                        break;
+                    case 2:
+                        infoText.text = "The model powers the hospital, once each power source has run out. The hospital backup generator will then activate. This generator only provides 30 minutes of use and after the 30 minutes it will run out of energy";
+                        InfoImage.sprite = RenewableImage;
+                        InfoImage.gameObject.SetActive(true);
+
+                        if (HospitalButton != null)
+                            HospitalButton.SetActive(false);
+
+                        else
+                            Debug.LogError("HospitalButton is not assigned!");
+
+                        if (DataButton != null)
+                            DataButton.SetActive(false);
+                        else
+                            Debug.LogError("DataButton is not assigned!");
+
+                        if (RenewableButton != null)
+                            RenewableButton.SetActive(false);
+                        else
+                            Debug.LogError("RenewableButton is not assigned!");
+
+                        if (BatteryButton != null)
+                            BatteryButton.SetActive(false);
+                        else
+                            Debug.LogError(" BatteryButton is not assigned!");
+                        break;
+                    case 3:
+                        infoText.text = "The model powers the hospital, once each power source has run out. The hospital backup generator will then activate. This generator only provides 30 minutes of use and after the 30 minutes it will run out of energy";
+                        InfoImage.sprite = DataImage;
+                        InfoImage.gameObject.SetActive(true);
+
+                        if (HospitalButton != null)
+                            HospitalButton.SetActive(false);
+
+                        else
+                            Debug.LogError("HospitalButton is not assigned!");
+
+                        if (DataButton != null)
+                            DataButton.SetActive(false);
+                        else
+                            Debug.LogError("DataButton is not assigned!");
+
+                        if (RenewableButton != null)
+                            RenewableButton.SetActive(false);
+                        else
+                            Debug.LogError("RenewableButton is not assigned!");
+
+                        if (BatteryButton != null)
+                            BatteryButton.SetActive(false);
+                        else
+                            Debug.LogError(" BatteryButton is not assigned!");
+                        
+                        break;
+                    case 4:
+                        infoText.text = "The model powers the hospital, once each power source has run out. The hospital backup generator will then activate. This generator only provides 30 minutes of use and after the 30 minutes it will run out of energy";
+                        InfoImage.sprite = BatteryImage;
+                        InfoImage.gameObject.SetActive(true);
+
+                        if (HospitalButton != null)
+                            HospitalButton.SetActive(false);
+
+                        else
+                            Debug.LogError("HospitalButton is not assigned!");
+
+                        if (DataButton != null)
+                            DataButton.SetActive(false);
+                        else
+                            Debug.LogError("DataButton is not assigned!");
+
+                        if (RenewableButton != null)
+                            RenewableButton.SetActive(false);
+                        else
+                            Debug.LogError("RenewableButton is not assigned!");
+
+                        if (BatteryButton != null)
+                            BatteryButton.SetActive(false);
+                        else
+                            Debug.LogError(" BatteryButton is not assigned!");
+                        break;
+
+                }
+            }
+        }
+
+        public void CloseInfoPanel()
+        {
+            if (infoPanel != null)
+                infoPanel.SetActive(false);
+            infoText.text = "";
+            InfoImage.sprite = null;
+            if (HospitalButton != null)
+                HospitalButton.SetActive(true);
+
+            else
+                Debug.LogError("HospitalButton is not assigned!");
+
+            if (DataButton != null)
+                DataButton.SetActive(true);
+            else
+                Debug.LogError("DataButton is not assigned!");
+
+            if (RenewableButton != null)
+                RenewableButton.SetActive(true);
+            else
+                Debug.LogError("RenewableButton is not assigned!");
+
+            if (BatteryButton != null)
+                BatteryButton.SetActive(true);
+            else
+                Debug.LogError(" BatteryButton is not assigned!");
+            
+            if (otherButton1 != null) otherButton1.gameObject.SetActive(true);
+            if (otherButton2 != null) otherButton2.gameObject.SetActive(true);
+
+        }
+
+        public void ToggleInfoButton(bool isOn)
+        {
+            if (spawnedCanvas != null)
+                spawnedCanvas.SetActive(isOn);
+        }
+
+        void Start()
+        {
+            
+            if (showInfoButtonToggle != null)
+            {
+                showInfoButtonToggle.onValueChanged.AddListener(ToggleInfoButton);
+            }
+        }
 
     }
 }
