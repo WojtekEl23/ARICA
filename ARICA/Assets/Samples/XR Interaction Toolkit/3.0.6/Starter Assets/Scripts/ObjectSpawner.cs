@@ -116,7 +116,7 @@ namespace UnityEngine.XR.Interaction.Toolkit.Samples.StarterAssets
         [SerializeField] private GameObject infoPanel; // Assign the UI panel in the inspector
         [SerializeField] private Text infoText; // Assign the Text UI element
         [SerializeField] private GameObject otherButton1;
-       
+
 
 
         private GameObject spawnedObject; // Store reference to the spawned object
@@ -186,9 +186,9 @@ namespace UnityEngine.XR.Interaction.Toolkit.Samples.StarterAssets
                 if (infoButton != null)
                 {
                     infoButton.onClick.AddListener(() => ShowModelInfo(spawnedObject));
-                   
-                    
-                    
+
+
+
                 }
             }
 
@@ -207,7 +207,7 @@ namespace UnityEngine.XR.Interaction.Toolkit.Samples.StarterAssets
                 Debug.Log("Info Panel Activated");
 
                 if (otherButton1 != null) otherButton1.gameObject.SetActive(false);
-             
+
             }
             else
             {
@@ -220,7 +220,7 @@ namespace UnityEngine.XR.Interaction.Toolkit.Samples.StarterAssets
             if (infoPanel != null)
                 infoPanel.SetActive(false);
             if (otherButton1 != null) otherButton1.gameObject.SetActive(true);
-         
+
         }
 
     }
