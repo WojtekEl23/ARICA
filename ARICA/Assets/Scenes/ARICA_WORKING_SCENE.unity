@@ -2128,7 +2128,9 @@ MonoBehaviour:
   tilesPrefab: {fileID: 0}
   startStopButton: {fileID: 0}
   resetButton: {fileID: 0}
-  colorInterval: 10
+  linesParent: {fileID: 0}
+  powerLineToggle: {fileID: 493351952}
+  colorInterval: 5
 --- !u!1 &702413256
 GameObject:
   m_ObjectHideFlags: 0

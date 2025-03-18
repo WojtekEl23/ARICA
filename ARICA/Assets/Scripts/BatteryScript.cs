@@ -9,7 +9,10 @@ public class BatteryScript : MonoBehaviour
     public GameObject tilesPrefab;
     public Button startStopButton;
     public Button resetButton;
+    public GameObject linesParent;
+    public PowerLineToggle powerLineToggle;
     public float colorInterval = 5f;
+
 
     private float timer = 0f;
     private bool timerRunning = false;
@@ -22,6 +25,7 @@ public class BatteryScript : MonoBehaviour
 
     void OnEnable()
     {
+       
         if (objectSpawner != null)
         {
             objectSpawner.objectSpawned += OnTilesPrefabSpawned;
@@ -59,6 +63,17 @@ public class BatteryScript : MonoBehaviour
             dataCentreLights = tilesPrefab.transform.Find("DataCentreLights")?.gameObject;
 
             Debug.Log($"Lights found -> Garage: {garageLights != null}, Hospital: {hospitalLights != null}, Data Centre: {dataCentreLights != null}");
+
+            Transform powerLines = tilesPrefab.transform.Find("PowerLines");
+            if (powerLines != null && powerLineToggle != null)
+            {
+                powerLineToggle.linesParent = powerLines.gameObject;
+                Debug.Log("PowerLines found and assigned.");
+            }
+            else
+            {
+                Debug.LogWarning("PowerLines object not found or PowerLineToggle is missing!");
+            }
         }
     }
 
@@ -83,6 +98,38 @@ public class BatteryScript : MonoBehaviour
             if (timer >= 25f) TurnOffLights(garageLights, "Garage");
             if (timer >= 45f) TurnOffLights(hospitalLights, "Hospital");
             if (timer >= 27f) TurnOffLights(dataCentreLights, "Data Centre");
+            if (timer >= 2f) StopDottedLineMovement();
+        }
+    }
+    void StopDottedLineMovement()
+    {
+        if (powerLineToggle != null && powerLineToggle.linesParent != null)
+        {
+            foreach (Transform line in powerLineToggle.linesParent.transform)
+            {
+                Renderer lineRenderer = line.GetComponent<Renderer>();
+                if (lineRenderer != null && lineRenderer.material.HasProperty("_Speed"))
+                {
+                    lineRenderer.material.SetFloat("_Speed", 0f); 
+                    Debug.Log($"Stopped movement for: {line.name}");
+                }
+            }
+        }
+    }
+
+    void StartDottedLineMovement()
+    {
+        if (powerLineToggle != null && powerLineToggle.linesParent != null)
+        {
+            foreach (Transform line in powerLineToggle.linesParent.transform)
+            {
+                Renderer lineRenderer = line.GetComponent<Renderer>();
+                if (lineRenderer != null && lineRenderer.material.HasProperty("_Speed"))
+                {
+                    lineRenderer.material.SetFloat("_Speed", 1f);
+                    Debug.Log($"Started movement for: {line.name}");
+                }
+            }
         }
     }
 
@@ -195,6 +242,7 @@ public class BatteryScript : MonoBehaviour
         if (garageLights != null) garageLights.SetActive(true);
         if (hospitalLights != null) hospitalLights.SetActive(true);
         if (dataCentreLights != null) dataCentreLights.SetActive(true);
+        if (!timerRunning) StartDottedLineMovement();
 
         Debug.Log("All lights reset.");
         UpdateStartStopButton();
