@@ -5,19 +5,29 @@ using UnityEngine.XR.Interaction.Toolkit.Samples.StarterAssets;
 
 public class BatteryScript : MonoBehaviour
 {
-    public ObjectSpawner objectSpawner; // Assign in the Inspector
+    public ObjectSpawner objectSpawner; 
     public GameObject tilesPrefab;
-    public Button startStopButton; // The button that toggles Start/Stop
-    public Button resetButton; // The button that resets everything
-    public float colorInterval = 10f;
+    public Button startStopButton;
+    public Button resetButton;
+    public GameObject linesParent;
+    public PowerLineToggle powerLineToggle;
+    public GameObject dataLinesParent;
+    public DataLineToggle dataLineToggle;
+    public float colorInterval = 5f;
+
 
     private float timer = 0f;
     private bool timerRunning = false;
     private int currentBlockIndex = 0;
     private readonly string[] colorNames = { "Green", "Lime", "LightGreen", "LightRed", "Red" };
 
+    private GameObject garageLights;
+    private GameObject hospitalLights;
+    private GameObject dataCentreLights;
+
     void OnEnable()
     {
+       
         if (objectSpawner != null)
         {
             objectSpawner.objectSpawned += OnTilesPrefabSpawned;
@@ -27,7 +37,6 @@ public class BatteryScript : MonoBehaviour
             Debug.LogError("ObjectSpawner is not assigned in the Inspector!");
         }
 
-        // Assign button listeners
         startStopButton.onClick.AddListener(ToggleTimer);
         resetButton.onClick.AddListener(ResetBattery);
     }
@@ -49,12 +58,82 @@ public class BatteryScript : MonoBehaviour
         {
             tilesPrefab = spawnedObject;
             Debug.Log("tilesPrefab assigned: " + tilesPrefab.name);
+
+            // Locate each building's light group inside the prefab
+            garageLights = tilesPrefab.transform.Find("GarageLights")?.gameObject;
+            hospitalLights = tilesPrefab.transform.Find("HospitalLights")?.gameObject;
+            dataCentreLights = tilesPrefab.transform.Find("DataCentreLights")?.gameObject;
+
+            Debug.Log($"Lights found -> Garage: {garageLights != null}, Hospital: {hospitalLights != null}, Data Centre: {dataCentreLights != null}");
+
+            Transform powerLines = tilesPrefab.transform.Find("PowerLines");
+            if (powerLines != null && powerLineToggle != null)
+            {
+                powerLineToggle.linesParent = powerLines.gameObject;
+                Debug.Log("PowerLines found and assigned.");
+            }
+            else
+            {
+                Debug.LogWarning("PowerLines object not found or PowerLineToggle is missing!");
+            }
+
+            Transform dataLines = tilesPrefab.transform.Find("DataLines");
+            if (dataLines != null && dataLineToggle != null)
+            {
+                dataLineToggle.SetDataLinesParent(dataLines.gameObject);
+                dataLinesParent = dataLines.gameObject;
+                Debug.Log("DataLines found and assigned.");
+            }
+            else
+            {
+                Debug.LogWarning("DataLines object not found or DataLineToggle is missing!");
+            }
+        }
+    }
+
+    void ShowLastDottedLines()
+    {
+        if (powerLineToggle != null && powerLineToggle.linesParent != null)
+        {
+            foreach (Transform line in powerLineToggle.linesParent.transform)
+            {
+                // Check if it's DottedLine24 or DottedLine25
+                if (line.name == "DottedLine24" || line.name == "DottedLine25")
+                {
+                    Renderer lineRenderer = line.GetComponent<Renderer>();
+                    if (lineRenderer != null)
+                    {
+                        line.gameObject.SetActive(true); // Make them visible
+                        Debug.Log($"{line.name} is now visible.");
+                    }
+                }
+            }
+        }
+    }
+
+    void HideLastDottedLines()
+    {
+        if (powerLineToggle != null && powerLineToggle.linesParent != null)
+        {
+            foreach (Transform line in powerLineToggle.linesParent.transform)
+            {
+                // Check if it's DottedLine24 or DottedLine25
+                if (line.name == "DottedLine24" || line.name == "DottedLine25")
+                {
+                    Renderer lineRenderer = line.GetComponent<Renderer>();
+                    if (lineRenderer != null)
+                    {
+                        line.gameObject.SetActive(false); // Make them invisible
+                        Debug.Log($"{line.name} is now visible.");
+                    }
+                }
+            }
         }
     }
 
     void Start()
     {
-        timer = 0f;
+        ResetBattery(); // Ensure everything starts fresh
         UpdateStartStopButton();
     }
 
@@ -68,6 +147,116 @@ public class BatteryScript : MonoBehaviour
             {
                 RemoveBlock();
             }
+
+            // Turn off lights at specific times
+            if (timer >= 25f) TurnOffLights(garageLights, "Garage");
+            if (timer >= 45f) TurnOffLights(hospitalLights, "Hospital");
+            if (timer >= 27f) TurnOffLights(dataCentreLights, "Data Centre");
+            if (timer >= 28f) StopDottedLineMovement();
+            if (timer >= 24f) StopDataLineMovement();
+            if (timer >= 25f) ShowLastDottedLines();
+            if (timer >= 45f) StopBackupDottedLineMovement();
+        }
+    }
+
+    void StopDataLineMovement()
+    {
+        if (dataLinesParent != null)
+        {
+            foreach (Transform line in dataLinesParent.transform)
+            {
+                Renderer lineRenderer = line.GetComponent<Renderer>();
+                if (lineRenderer != null && lineRenderer.material.HasProperty("_Speed"))
+                {
+                    lineRenderer.material.SetFloat("_Speed", 0f);
+                    Debug.Log($"Stopped movement for: {line.name}");
+                }
+            }
+        }
+    }
+    void StartDataLineMovement()
+    {
+        if (dataLinesParent != null)
+        {
+            foreach (Transform line in dataLinesParent.transform)
+            {
+                Renderer lineRenderer = line.GetComponent<Renderer>();
+                if (lineRenderer != null && lineRenderer.material.HasProperty("_Speed"))
+                {
+                    lineRenderer.material.SetFloat("_Speed", 1f);
+                    Debug.Log($"Started movement for: {line.name}");
+                }
+            }
+        }
+    }
+
+
+    void StopDottedLineMovement()
+    {
+        if (powerLineToggle != null && powerLineToggle.linesParent != null)
+        {
+            foreach (Transform line in powerLineToggle.linesParent.transform)
+            {
+                // Skip DottedLine24 and DottedLine25
+                if (line.name == "DottedLine24" || line.name == "DottedLine25")
+                {
+                    Debug.Log($"Skipping {line.name}, it will keep moving.");
+                    continue; // Skip to the next iteration
+                }
+
+                Renderer lineRenderer = line.GetComponent<Renderer>();
+                if (lineRenderer != null && lineRenderer.material.HasProperty("_Speed"))
+                {
+                    lineRenderer.material.SetFloat("_Speed", 0f);
+                    Debug.Log($"Stopped movement for: {line.name}");
+                }
+            }
+        }
+    }
+
+    void StopBackupDottedLineMovement()
+    {
+        if (powerLineToggle != null && powerLineToggle.linesParent != null)
+        {
+            foreach (Transform line in powerLineToggle.linesParent.transform)
+            {
+                // Skip DottedLine24 and DottedLine25
+                if (line.name == "DottedLine24" || line.name == "DottedLine25")
+                {
+                    Renderer lineRenderer = line.GetComponent<Renderer>();
+                    if (lineRenderer != null && lineRenderer.material.HasProperty("_Speed"))
+                    {
+                        lineRenderer.material.SetFloat("_Speed", 0f);
+                        Debug.Log($"Stopped movement for: {line.name}");
+                    }
+
+                }
+            }
+        }
+    }
+
+    void StartDottedLineMovement()
+    {
+        if (powerLineToggle != null && powerLineToggle.linesParent != null)
+        {
+            foreach (Transform line in powerLineToggle.linesParent.transform)
+            {
+                Renderer lineRenderer = line.GetComponent<Renderer>();
+                if (lineRenderer != null && lineRenderer.material.HasProperty("_Speed"))
+                {
+                    lineRenderer.material.SetFloat("_Speed", 1f);
+                    Debug.Log($"Started movement for: {line.name}");
+                }
+            }
+        }
+    }
+
+    void TurnOffLights(GameObject buildingLights, string buildingName)
+    {
+        if (buildingLights != null && buildingLights.activeSelf)
+        {
+            buildingLights.SetActive(false);
+            Debug.Log($"{buildingName} Lights turned OFF at {timer:F2} seconds.");
         }
     }
 
@@ -107,12 +296,6 @@ public class BatteryScript : MonoBehaviour
 
         currentBlockIndex++;
 
-        if (currentBlockIndex >= colorNames.Length)
-        {
-            Debug.Log("All colors processed. Stopping timer.");
-            timerRunning = false;
-            UpdateStartStopButton();
-        }
     }
 
     public void ToggleTimer()
@@ -172,13 +355,28 @@ public class BatteryScript : MonoBehaviour
         Debug.Log("All battery slots reset.");
         currentBlockIndex = 0;
         timer = 0f;
+
+        // Turn all lights back on
+        if (garageLights != null) garageLights.SetActive(true);
+        if (hospitalLights != null) hospitalLights.SetActive(true);
+        if (dataCentreLights != null) dataCentreLights.SetActive(true);
+        if (!timerRunning) StartDottedLineMovement();
+        if (!timerRunning) StartDataLineMovement();
+        if (!timerRunning) HideLastDottedLines();
+
+        Debug.Log("All lights reset.");
+        UpdateStartStopButton();
     }
 
     private void UpdateStartStopButton()
     {
-        if (startStopButton != null)
+        if (startStopButton != null && startStopButton.GetComponentInChildren<Text>() != null)
         {
             startStopButton.GetComponentInChildren<Text>().text = timerRunning ? "Stop" : "Start";
+        }
+        else
+        {
+            Debug.LogWarning("Start/Stop button or text component is missing!");
         }
     }
 }
