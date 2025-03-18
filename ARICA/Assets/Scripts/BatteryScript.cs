@@ -91,6 +91,46 @@ public class BatteryScript : MonoBehaviour
         }
     }
 
+    void ShowLastDottedLines()
+    {
+        if (powerLineToggle != null && powerLineToggle.linesParent != null)
+        {
+            foreach (Transform line in powerLineToggle.linesParent.transform)
+            {
+                // Check if it's DottedLine24 or DottedLine25
+                if (line.name == "DottedLine24" || line.name == "DottedLine25")
+                {
+                    Renderer lineRenderer = line.GetComponent<Renderer>();
+                    if (lineRenderer != null)
+                    {
+                        line.gameObject.SetActive(true); // Make them visible
+                        Debug.Log($"{line.name} is now visible.");
+                    }
+                }
+            }
+        }
+    }
+
+    void HideLastDottedLines()
+    {
+        if (powerLineToggle != null && powerLineToggle.linesParent != null)
+        {
+            foreach (Transform line in powerLineToggle.linesParent.transform)
+            {
+                // Check if it's DottedLine24 or DottedLine25
+                if (line.name == "DottedLine24" || line.name == "DottedLine25")
+                {
+                    Renderer lineRenderer = line.GetComponent<Renderer>();
+                    if (lineRenderer != null)
+                    {
+                        line.gameObject.SetActive(false); // Make them invisible
+                        Debug.Log($"{line.name} is now visible.");
+                    }
+                }
+            }
+        }
+    }
+
     void Start()
     {
         ResetBattery(); // Ensure everything starts fresh
@@ -113,7 +153,9 @@ public class BatteryScript : MonoBehaviour
             if (timer >= 45f) TurnOffLights(hospitalLights, "Hospital");
             if (timer >= 27f) TurnOffLights(dataCentreLights, "Data Centre");
             if (timer >= 28f) StopDottedLineMovement();
-            if (timer >= 24f) StopDataLineMovement();   // Stop DataLines
+            if (timer >= 24f) StopDataLineMovement();
+            if (timer >= 25f) ShowLastDottedLines();
+            if (timer >= 45f) StopBackupDottedLineMovement();
         }
     }
 
@@ -155,11 +197,39 @@ public class BatteryScript : MonoBehaviour
         {
             foreach (Transform line in powerLineToggle.linesParent.transform)
             {
+                // Skip DottedLine24 and DottedLine25
+                if (line.name == "DottedLine24" || line.name == "DottedLine25")
+                {
+                    Debug.Log($"Skipping {line.name}, it will keep moving.");
+                    continue; // Skip to the next iteration
+                }
+
                 Renderer lineRenderer = line.GetComponent<Renderer>();
                 if (lineRenderer != null && lineRenderer.material.HasProperty("_Speed"))
                 {
-                    lineRenderer.material.SetFloat("_Speed", 0f); 
+                    lineRenderer.material.SetFloat("_Speed", 0f);
                     Debug.Log($"Stopped movement for: {line.name}");
+                }
+            }
+        }
+    }
+
+    void StopBackupDottedLineMovement()
+    {
+        if (powerLineToggle != null && powerLineToggle.linesParent != null)
+        {
+            foreach (Transform line in powerLineToggle.linesParent.transform)
+            {
+                // Skip DottedLine24 and DottedLine25
+                if (line.name == "DottedLine24" || line.name == "DottedLine25")
+                {
+                    Renderer lineRenderer = line.GetComponent<Renderer>();
+                    if (lineRenderer != null && lineRenderer.material.HasProperty("_Speed"))
+                    {
+                        lineRenderer.material.SetFloat("_Speed", 0f);
+                        Debug.Log($"Stopped movement for: {line.name}");
+                    }
+
                 }
             }
         }
@@ -292,6 +362,7 @@ public class BatteryScript : MonoBehaviour
         if (dataCentreLights != null) dataCentreLights.SetActive(true);
         if (!timerRunning) StartDottedLineMovement();
         if (!timerRunning) StartDataLineMovement();
+        if (!timerRunning) HideLastDottedLines();
 
         Debug.Log("All lights reset.");
         UpdateStartStopButton();

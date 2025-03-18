@@ -2097,7 +2097,8 @@ PrefabInstance:
       propertyPath: m_Name
       value: BatteryController
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 5103068737569643332, guid: dfd1219dd5788964184ad3dee625e23c, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents:
@@ -2130,6 +2131,8 @@ MonoBehaviour:
   resetButton: {fileID: 0}
   linesParent: {fileID: 0}
   powerLineToggle: {fileID: 493351952}
+  dataLinesParent: {fileID: 0}
+  dataLineToggle: {fileID: 555586866}
   colorInterval: 5
 --- !u!1 &702413256
 GameObject:

@@ -1533,7 +1533,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &5833348681476309803
 Transform:
   m_ObjectHideFlags: 0
@@ -1546,9 +1546,7 @@ Transform:
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children:
-  - {fileID: 813209906856572806}
-  - {fileID: 6570751602349927562}
+  m_Children: []
   m_Father: {fileID: 2138264313320562783}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &5951685820145642815
@@ -2149,12 +2147,12 @@ GameObject:
   - component: {fileID: 813209906856572806}
   - component: {fileID: 1202055038479496284}
   m_Layer: 0
-  m_Name: DottedLine1
+  m_Name: DottedLine24
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &813209906856572806
 Transform:
   m_ObjectHideFlags: 0
@@ -2164,11 +2162,11 @@ Transform:
   m_GameObject: {fileID: 6379428010916161127}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0.005, y: -0.004, z: 0.057}
+  m_LocalPosition: {x: 0.030900002, y: 0, z: -0.0020000003}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 5833348681476309803}
+  m_Father: {fileID: 1049822837733074655}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!120 &1202055038479496284
 LineRenderer:
@@ -2983,12 +2981,12 @@ GameObject:
   - component: {fileID: 6570751602349927562}
   - component: {fileID: 5248521104505055138}
   m_Layer: 0
-  m_Name: DottedLine2
+  m_Name: DottedLine25
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &6570751602349927562
 Transform:
   m_ObjectHideFlags: 0
@@ -2998,11 +2996,11 @@ Transform:
   m_GameObject: {fileID: 7971220893221132928}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0.005, y: -0.004, z: 0.057}
+  m_LocalPosition: {x: 0.030900002, y: 0, z: -0.0020000003}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 5833348681476309803}
+  m_Father: {fileID: 1049822837733074655}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!120 &5248521104505055138
 LineRenderer:
@@ -4160,6 +4158,14 @@ PrefabInstance:
         type: 3}
       insertIndex: 11
       addedObject: {fileID: 4702549927232092307}
+    - targetCorrespondingSourceObject: {fileID: 4770035932054150094, guid: f334e8a324aaad649a102d130212ec12,
+        type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 813209906856572806}
+    - targetCorrespondingSourceObject: {fileID: 4770035932054150094, guid: f334e8a324aaad649a102d130212ec12,
+        type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 6570751602349927562}
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: f334e8a324aaad649a102d130212ec12, type: 3}
 --- !u!4 &1049822837733074655 stripped
