@@ -5,16 +5,20 @@ using UnityEngine.XR.Interaction.Toolkit.Samples.StarterAssets;
 
 public class BatteryScript : MonoBehaviour
 {
-    public ObjectSpawner objectSpawner; // Assign in the Inspector
+    public ObjectSpawner objectSpawner; 
     public GameObject tilesPrefab;
-    public Button startStopButton; // The button that toggles Start/Stop
-    public Button resetButton; // The button that resets everything
-    public float colorInterval = 10f;
+    public Button startStopButton;
+    public Button resetButton;
+    public float colorInterval = 5f;
 
     private float timer = 0f;
     private bool timerRunning = false;
     private int currentBlockIndex = 0;
     private readonly string[] colorNames = { "Green", "Lime", "LightGreen", "LightRed", "Red" };
+
+    private GameObject garageLights;
+    private GameObject hospitalLights;
+    private GameObject dataCentreLights;
 
     void OnEnable()
     {
@@ -27,7 +31,6 @@ public class BatteryScript : MonoBehaviour
             Debug.LogError("ObjectSpawner is not assigned in the Inspector!");
         }
 
-        // Assign button listeners
         startStopButton.onClick.AddListener(ToggleTimer);
         resetButton.onClick.AddListener(ResetBattery);
     }
@@ -49,12 +52,19 @@ public class BatteryScript : MonoBehaviour
         {
             tilesPrefab = spawnedObject;
             Debug.Log("tilesPrefab assigned: " + tilesPrefab.name);
+
+            // Locate each building's light group inside the prefab
+            garageLights = tilesPrefab.transform.Find("GarageLights")?.gameObject;
+            hospitalLights = tilesPrefab.transform.Find("HospitalLights")?.gameObject;
+            dataCentreLights = tilesPrefab.transform.Find("DataCentreLights")?.gameObject;
+
+            Debug.Log($"Lights found -> Garage: {garageLights != null}, Hospital: {hospitalLights != null}, Data Centre: {dataCentreLights != null}");
         }
     }
 
     void Start()
     {
-        timer = 0f;
+        ResetBattery(); // Ensure everything starts fresh
         UpdateStartStopButton();
     }
 
@@ -68,6 +78,20 @@ public class BatteryScript : MonoBehaviour
             {
                 RemoveBlock();
             }
+
+            // Turn off lights at specific times
+            if (timer >= 25f) TurnOffLights(garageLights, "Garage");
+            if (timer >= 45f) TurnOffLights(hospitalLights, "Hospital");
+            if (timer >= 27f) TurnOffLights(dataCentreLights, "Data Centre");
+        }
+    }
+
+    void TurnOffLights(GameObject buildingLights, string buildingName)
+    {
+        if (buildingLights != null && buildingLights.activeSelf)
+        {
+            buildingLights.SetActive(false);
+            Debug.Log($"{buildingName} Lights turned OFF at {timer:F2} seconds.");
         }
     }
 
@@ -107,12 +131,6 @@ public class BatteryScript : MonoBehaviour
 
         currentBlockIndex++;
 
-        if (currentBlockIndex >= colorNames.Length)
-        {
-            Debug.Log("All colors processed. Stopping timer.");
-            timerRunning = false;
-            UpdateStartStopButton();
-        }
     }
 
     public void ToggleTimer()
@@ -172,13 +190,25 @@ public class BatteryScript : MonoBehaviour
         Debug.Log("All battery slots reset.");
         currentBlockIndex = 0;
         timer = 0f;
+
+        // Turn all lights back on
+        if (garageLights != null) garageLights.SetActive(true);
+        if (hospitalLights != null) hospitalLights.SetActive(true);
+        if (dataCentreLights != null) dataCentreLights.SetActive(true);
+
+        Debug.Log("All lights reset.");
+        UpdateStartStopButton();
     }
 
     private void UpdateStartStopButton()
     {
-        if (startStopButton != null)
+        if (startStopButton != null && startStopButton.GetComponentInChildren<Text>() != null)
         {
             startStopButton.GetComponentInChildren<Text>().text = timerRunning ? "Stop" : "Start";
+        }
+        else
+        {
+            Debug.LogWarning("Start/Stop button or text component is missing!");
         }
     }
 }
