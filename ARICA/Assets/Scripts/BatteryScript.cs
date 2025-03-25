@@ -16,7 +16,8 @@ public class BatteryScript : MonoBehaviour
     public float colorInterval = 5f;
     private bool sliderBeingDragged = false;
     public Slider batterySlider;
-
+    public GameObject batteryUI;
+    private bool modelWasPresent = false;
 
     private float timer = 0f;
     private bool timerRunning = false;
@@ -56,6 +57,12 @@ public class BatteryScript : MonoBehaviour
 
     private void OnTilesPrefabSpawned(GameObject spawnedObject)
     {
+
+        tilesPrefab = spawnedObject;
+        modelWasPresent = true;
+
+       
+
         if (spawnedObject.name == "tiles configured(Clone)")
         {
             tilesPrefab = spawnedObject;
@@ -91,6 +98,12 @@ public class BatteryScript : MonoBehaviour
                 Debug.LogWarning("DataLines object not found or DataLineToggle is missing!");
             }
         }
+        if (batteryUI != null)
+        {
+            batteryUI.SetActive(true);
+        }
+
+
     }
 
     void ShowLastDottedLines()
@@ -141,15 +154,42 @@ public class BatteryScript : MonoBehaviour
         if (batterySlider != null)
         {
             batterySlider.minValue = 0f;
-            batterySlider.maxValue = colorNames.Length * colorInterval;
+            batterySlider.maxValue = 45f;
             batterySlider.value = 0f;
 
             batterySlider.onValueChanged.AddListener(OnSliderValueChanged);
         }
+        if (tilesPrefab != null)
+        {
+            modelWasPresent = true;
+            if (batteryUI != null) batteryUI.SetActive(true);
+        }
+        else
+        {
+            modelWasPresent = false;
+            if (batteryUI != null) batteryUI.SetActive(false);
+        }
+
+        
     }
 
     void Update()
     {
+
+        if (tilesPrefab == null && modelWasPresent)
+        {
+            modelWasPresent = false;
+            if (batteryUI != null) batteryUI.SetActive(false);
+            Debug.Log("Model destroyed — hiding UI.");
+        }
+
+        if (tilesPrefab != null && !modelWasPresent)
+        {
+            modelWasPresent = true;
+            if (batteryUI != null) batteryUI.SetActive(true);
+            Debug.Log("Model present — showing UI.");
+        }
+
         if (timerRunning)
         {
             timer += Time.deltaTime;
@@ -172,7 +212,10 @@ public class BatteryScript : MonoBehaviour
             if (timer >= 24f) StopDataLineMovement();
             if (timer >= 25f) ShowLastDottedLines();
             if (timer >= 45f) StopBackupDottedLineMovement();
+
+           
         }
+      
     }
 
     void StopDataLineMovement()
@@ -389,7 +432,6 @@ public class BatteryScript : MonoBehaviour
         if (!timerRunning)
         {
             timerRunning = true;
-            timer = 0f;
             Debug.Log("Battery depletion started.");
             UpdateStartStopButton();
         }
@@ -400,8 +442,7 @@ public class BatteryScript : MonoBehaviour
         timerRunning = false;
         Debug.Log("Battery depletion stopped.");
         batterySlider.minValue = 0f;
-        batterySlider.maxValue = colorNames.Length * colorInterval;
-        batterySlider.value = 0f;
+        batterySlider.maxValue = 45f;
         UpdateStartStopButton();
         
     }
