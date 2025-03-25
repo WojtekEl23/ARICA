@@ -2,6 +2,7 @@ using UnityEngine;
 using System.Collections;
 using UnityEngine.UI;
 using UnityEngine.XR.Interaction.Toolkit.Samples.StarterAssets;
+using TMPro;
 
 public class BatteryScript : MonoBehaviour
 {
@@ -14,8 +15,11 @@ public class BatteryScript : MonoBehaviour
     public GameObject dataLinesParent;
     public DataLineToggle dataLineToggle;
     public float colorInterval = 5f;
-
-
+    private bool sliderBeingDragged = false;
+    public Slider batterySlider;
+    public GameObject batteryUI;
+    private bool modelWasPresent = false;
+    public TMP_Text timerLabel;
     private float timer = 0f;
     private bool timerRunning = false;
     private int currentBlockIndex = 0;
@@ -54,6 +58,12 @@ public class BatteryScript : MonoBehaviour
 
     private void OnTilesPrefabSpawned(GameObject spawnedObject)
     {
+
+        tilesPrefab = spawnedObject;
+        modelWasPresent = true;
+
+       
+
         if (spawnedObject.name == "tiles configured(Clone)")
         {
             tilesPrefab = spawnedObject;
@@ -89,6 +99,12 @@ public class BatteryScript : MonoBehaviour
                 Debug.LogWarning("DataLines object not found or DataLineToggle is missing!");
             }
         }
+        if (batteryUI != null)
+        {
+            batteryUI.SetActive(true);
+        }
+
+
     }
 
     void ShowLastDottedLines()
@@ -135,13 +151,62 @@ public class BatteryScript : MonoBehaviour
     {
         ResetBattery(); // Ensure everything starts fresh
         UpdateStartStopButton();
+
+        if (batterySlider != null)
+        {
+            batterySlider.minValue = 0f;
+            batterySlider.maxValue = 45f;
+            batterySlider.value = 0f;
+
+            batterySlider.onValueChanged.AddListener(OnSliderValueChanged);
+        }
+        if (tilesPrefab != null)
+        {
+            modelWasPresent = true;
+            if (batteryUI != null) batteryUI.SetActive(true);
+        }
+        else
+        {
+            modelWasPresent = false;
+            if (batteryUI != null) batteryUI.SetActive(false);
+        }
+
+        
     }
 
     void Update()
     {
+        if (timerLabel != null)
+        {
+            string current = FormatTime(timer);
+            timerLabel.text = $"{current}";
+           
+        }
+      
+        
+
+        if (tilesPrefab == null && modelWasPresent)
+        {
+            modelWasPresent = false;
+            if (batteryUI != null) batteryUI.SetActive(false);
+            Debug.Log("Model destroyed — hiding UI.");
+        }
+
+        if (tilesPrefab != null && !modelWasPresent)
+        {
+            modelWasPresent = true;
+            if (batteryUI != null) batteryUI.SetActive(true);
+            Debug.Log("Model present — showing UI.");
+        }
+
         if (timerRunning)
         {
             timer += Time.deltaTime;
+
+            if (!sliderBeingDragged)
+            {
+                batterySlider.value = timer;
+            }
 
             if (currentBlockIndex < colorNames.Length && timer >= (currentBlockIndex + 1) * colorInterval)
             {
@@ -156,7 +221,10 @@ public class BatteryScript : MonoBehaviour
             if (timer >= 24f) StopDataLineMovement();
             if (timer >= 25f) ShowLastDottedLines();
             if (timer >= 45f) StopBackupDottedLineMovement();
+
+           
         }
+      
     }
 
     void StopDataLineMovement()
@@ -260,6 +328,64 @@ public class BatteryScript : MonoBehaviour
         }
     }
 
+    private void UpdateSceneFromTime()
+    {
+        
+        currentBlockIndex = Mathf.FloorToInt(timer / colorInterval);
+
+        for (int i = 0; i < colorNames.Length; i++)
+        {
+            bool shouldBeActive = i >= currentBlockIndex;
+            string slotGroupName = colorNames[i] + "_Slots";
+
+            Transform slotGroup = tilesPrefab?.transform.Find(slotGroupName);
+            if (slotGroup != null)
+            {
+                foreach (Transform slot in slotGroup)
+                {
+                    slot.gameObject.SetActive(shouldBeActive);
+                }
+            }
+        }
+
+       
+        if (garageLights != null) garageLights.SetActive(timer < 25f);
+        if (hospitalLights != null) hospitalLights.SetActive(timer < 45f);
+        if (dataCentreLights != null) dataCentreLights.SetActive(timer < 27f);
+
+        
+        if (dataLinesParent != null)
+        {
+            bool move = timer < 24f;
+            foreach (Transform line in dataLinesParent.transform)
+            {
+                Renderer r = line.GetComponent<Renderer>();
+                if (r != null && r.material.HasProperty("_Speed"))
+                    r.material.SetFloat("_Speed", move ? 1f : 0f);
+            }
+        }
+
+        
+        if (powerLineToggle?.linesParent != null)
+        {
+            foreach (Transform line in powerLineToggle.linesParent.transform)
+            {
+                Renderer r = line.GetComponent<Renderer>();
+                if (r != null && r.material.HasProperty("_Speed"))
+                {
+                    if (line.name == "DottedLine24" || line.name == "DottedLine25")
+                        r.material.SetFloat("_Speed", timer >= 45f ? 0f : 1f);
+                    else
+                        r.material.SetFloat("_Speed", timer < 28f ? 1f : 0f);
+                }
+
+                if (line.name == "DottedLine24" || line.name == "DottedLine25")
+                    line.gameObject.SetActive(timer >= 25f);
+            }
+        }
+    }
+
+
     void RemoveBlock()
     {
         if (tilesPrefab == null)
@@ -315,7 +441,6 @@ public class BatteryScript : MonoBehaviour
         if (!timerRunning)
         {
             timerRunning = true;
-            timer = 0f;
             Debug.Log("Battery depletion started.");
             UpdateStartStopButton();
         }
@@ -325,7 +450,26 @@ public class BatteryScript : MonoBehaviour
     {
         timerRunning = false;
         Debug.Log("Battery depletion stopped.");
+        batterySlider.minValue = 0f;
+        batterySlider.maxValue = 45f;
         UpdateStartStopButton();
+        
+    }
+    public void OnSliderValueChanged(float value)
+    {
+        if (sliderBeingDragged)
+        {
+            timer = value;
+            UpdateSceneFromTime();
+        }
+    }
+    public void OnSliderDragStart()
+    {
+        sliderBeingDragged = true;
+    }
+    public void OnSliderDragEnd()
+    {
+        sliderBeingDragged = false;
     }
 
     public void ResetBattery()
@@ -365,9 +509,9 @@ public class BatteryScript : MonoBehaviour
         if (!timerRunning) HideLastDottedLines();
 
         Debug.Log("All lights reset.");
+        batterySlider.value = 0f;
         UpdateStartStopButton();
     }
-
     private void UpdateStartStopButton()
     {
         if (startStopButton != null && startStopButton.GetComponentInChildren<Text>() != null)
@@ -378,5 +522,11 @@ public class BatteryScript : MonoBehaviour
         {
             Debug.LogWarning("Start/Stop button or text component is missing!");
         }
+    }
+    private string FormatTime(float time)
+    {
+        int minutes = Mathf.FloorToInt(time / 60f);
+        int seconds = Mathf.FloorToInt(time % 60f);
+        return $"{minutes:00}:{seconds:00}";
     }
 }
