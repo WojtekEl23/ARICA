@@ -2,6 +2,7 @@ using UnityEngine;
 using System.Collections;
 using UnityEngine.UI;
 using UnityEngine.XR.Interaction.Toolkit.Samples.StarterAssets;
+using TMPro;
 
 public class BatteryScript : MonoBehaviour
 {
@@ -18,7 +19,7 @@ public class BatteryScript : MonoBehaviour
     public Slider batterySlider;
     public GameObject batteryUI;
     private bool modelWasPresent = false;
-
+    public TMP_Text timerLabel;
     private float timer = 0f;
     private bool timerRunning = false;
     private int currentBlockIndex = 0;
@@ -175,6 +176,14 @@ public class BatteryScript : MonoBehaviour
 
     void Update()
     {
+        if (timerLabel != null)
+        {
+            string current = FormatTime(timer);
+            timerLabel.text = $"{current}";
+           
+        }
+      
+        
 
         if (tilesPrefab == null && modelWasPresent)
         {
@@ -513,5 +522,11 @@ public class BatteryScript : MonoBehaviour
         {
             Debug.LogWarning("Start/Stop button or text component is missing!");
         }
+    }
+    private string FormatTime(float time)
+    {
+        int minutes = Mathf.FloorToInt(time / 60f);
+        int seconds = Mathf.FloorToInt(time % 60f);
+        return $"{minutes:00}:{seconds:00}";
     }
 }
