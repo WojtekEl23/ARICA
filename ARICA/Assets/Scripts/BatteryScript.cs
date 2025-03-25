@@ -14,6 +14,8 @@ public class BatteryScript : MonoBehaviour
     public GameObject dataLinesParent;
     public DataLineToggle dataLineToggle;
     public float colorInterval = 5f;
+    private bool sliderBeingDragged = false;
+    public Slider batterySlider;
 
 
     private float timer = 0f;
@@ -135,6 +137,15 @@ public class BatteryScript : MonoBehaviour
     {
         ResetBattery(); // Ensure everything starts fresh
         UpdateStartStopButton();
+
+        if (batterySlider != null)
+        {
+            batterySlider.minValue = 0f;
+            batterySlider.maxValue = colorNames.Length * colorInterval;
+            batterySlider.value = 0f;
+
+            batterySlider.onValueChanged.AddListener(OnSliderValueChanged);
+        }
     }
 
     void Update()
@@ -142,6 +153,11 @@ public class BatteryScript : MonoBehaviour
         if (timerRunning)
         {
             timer += Time.deltaTime;
+
+            if (!sliderBeingDragged)
+            {
+                batterySlider.value = timer;
+            }
 
             if (currentBlockIndex < colorNames.Length && timer >= (currentBlockIndex + 1) * colorInterval)
             {
@@ -260,6 +276,64 @@ public class BatteryScript : MonoBehaviour
         }
     }
 
+    private void UpdateSceneFromTime()
+    {
+        
+        currentBlockIndex = Mathf.FloorToInt(timer / colorInterval);
+
+        for (int i = 0; i < colorNames.Length; i++)
+        {
+            bool shouldBeActive = i >= currentBlockIndex;
+            string slotGroupName = colorNames[i] + "_Slots";
+
+            Transform slotGroup = tilesPrefab?.transform.Find(slotGroupName);
+            if (slotGroup != null)
+            {
+                foreach (Transform slot in slotGroup)
+                {
+                    slot.gameObject.SetActive(shouldBeActive);
+                }
+            }
+        }
+
+       
+        if (garageLights != null) garageLights.SetActive(timer < 25f);
+        if (hospitalLights != null) hospitalLights.SetActive(timer < 45f);
+        if (dataCentreLights != null) dataCentreLights.SetActive(timer < 27f);
+
+        
+        if (dataLinesParent != null)
+        {
+            bool move = timer < 24f;
+            foreach (Transform line in dataLinesParent.transform)
+            {
+                Renderer r = line.GetComponent<Renderer>();
+                if (r != null && r.material.HasProperty("_Speed"))
+                    r.material.SetFloat("_Speed", move ? 1f : 0f);
+            }
+        }
+
+        
+        if (powerLineToggle?.linesParent != null)
+        {
+            foreach (Transform line in powerLineToggle.linesParent.transform)
+            {
+                Renderer r = line.GetComponent<Renderer>();
+                if (r != null && r.material.HasProperty("_Speed"))
+                {
+                    if (line.name == "DottedLine24" || line.name == "DottedLine25")
+                        r.material.SetFloat("_Speed", timer >= 45f ? 0f : 1f);
+                    else
+                        r.material.SetFloat("_Speed", timer < 28f ? 1f : 0f);
+                }
+
+                if (line.name == "DottedLine24" || line.name == "DottedLine25")
+                    line.gameObject.SetActive(timer >= 25f);
+            }
+        }
+    }
+
+
     void RemoveBlock()
     {
         if (tilesPrefab == null)
@@ -325,7 +399,27 @@ public class BatteryScript : MonoBehaviour
     {
         timerRunning = false;
         Debug.Log("Battery depletion stopped.");
+        batterySlider.minValue = 0f;
+        batterySlider.maxValue = colorNames.Length * colorInterval;
+        batterySlider.value = 0f;
         UpdateStartStopButton();
+        
+    }
+    public void OnSliderValueChanged(float value)
+    {
+        if (sliderBeingDragged)
+        {
+            timer = value;
+            UpdateSceneFromTime();
+        }
+    }
+    public void OnSliderDragStart()
+    {
+        sliderBeingDragged = true;
+    }
+    public void OnSliderDragEnd()
+    {
+        sliderBeingDragged = false;
     }
 
     public void ResetBattery()
@@ -365,9 +459,9 @@ public class BatteryScript : MonoBehaviour
         if (!timerRunning) HideLastDottedLines();
 
         Debug.Log("All lights reset.");
+        batterySlider.value = 0f;
         UpdateStartStopButton();
     }
-
     private void UpdateStartStopButton()
     {
         if (startStopButton != null && startStopButton.GetComponentInChildren<Text>() != null)
