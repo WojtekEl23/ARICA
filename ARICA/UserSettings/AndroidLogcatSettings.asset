@@ -3,7 +3,7 @@
     "m_SelectedProcess": {
         "deviceId": "b082aacd",
         "name": "com.unity.template.ar_mobile",
-        "processId": 31265,
+        "processId": 6834,
         "exited": false
     },
     "m_SelectedPriority": 0,
@@ -246,6 +246,12 @@
             "deviceId": "b082aacd",
             "name": "com.unity.template.ar_mobile",
             "processId": 31265,
+            "exited": false
+        },
+        {
+            "deviceId": "b082aacd",
+            "name": "com.unity.template.ar_mobile",
+            "processId": 6834,
             "exited": false
         }
     ],
