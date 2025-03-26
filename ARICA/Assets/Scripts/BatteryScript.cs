@@ -29,7 +29,7 @@ public class BatteryScript : MonoBehaviour
     private GameObject hospitalLights;
     private GameObject dataCentreLights;
 
-    void OnEnable()
+    public void OnEnable()
     {
        
         if (objectSpawner != null)
@@ -45,7 +45,7 @@ public class BatteryScript : MonoBehaviour
         resetButton.onClick.AddListener(ResetBattery);
     }
 
-    void OnDisable()
+    public void OnDisable()
     {
         if (objectSpawner != null)
         {
@@ -56,7 +56,7 @@ public class BatteryScript : MonoBehaviour
         resetButton.onClick.RemoveListener(ResetBattery);
     }
 
-    private void OnTilesPrefabSpawned(GameObject spawnedObject)
+    public void OnTilesPrefabSpawned(GameObject spawnedObject)
     {
 
         tilesPrefab = spawnedObject;
@@ -104,10 +104,17 @@ public class BatteryScript : MonoBehaviour
             batteryUI.SetActive(true);
         }
 
+        CyberAttackTrigger attackTrigger = FindObjectOfType<CyberAttackTrigger>();
+        if (attackTrigger != null)
+        {
+            attackTrigger.AssignBatteryScript(this);
+            Debug.Log("BatteryScript assigned to CyberAttackTrigger.");
+        }
+
 
     }
 
-    void ShowLastDottedLines()
+    public void ShowLastDottedLines()
     {
         if (powerLineToggle != null && powerLineToggle.linesParent != null)
         {
@@ -127,7 +134,7 @@ public class BatteryScript : MonoBehaviour
         }
     }
 
-    void HideLastDottedLines()
+    public void HideLastDottedLines()
     {
         if (powerLineToggle != null && powerLineToggle.linesParent != null)
         {
@@ -147,7 +154,7 @@ public class BatteryScript : MonoBehaviour
         }
     }
 
-    void Start()
+    public void Start()
     {
         ResetBattery(); // Ensure everything starts fresh
         UpdateStartStopButton();
@@ -174,7 +181,7 @@ public class BatteryScript : MonoBehaviour
         
     }
 
-    void Update()
+   public void Update()
     {
         if (timerLabel != null)
         {
@@ -227,7 +234,7 @@ public class BatteryScript : MonoBehaviour
       
     }
 
-    void StopDataLineMovement()
+    public void StopDataLineMovement()
     {
         if (dataLinesParent != null)
         {
@@ -242,7 +249,7 @@ public class BatteryScript : MonoBehaviour
             }
         }
     }
-    void StartDataLineMovement()
+    public void StartDataLineMovement()
     {
         if (dataLinesParent != null)
         {
@@ -259,7 +266,7 @@ public class BatteryScript : MonoBehaviour
     }
 
 
-    void StopDottedLineMovement()
+    public void StopDottedLineMovement()
     {
         if (powerLineToggle != null && powerLineToggle.linesParent != null)
         {
@@ -282,7 +289,7 @@ public class BatteryScript : MonoBehaviour
         }
     }
 
-    void StopBackupDottedLineMovement()
+    public void StopBackupDottedLineMovement()
     {
         if (powerLineToggle != null && powerLineToggle.linesParent != null)
         {
@@ -303,7 +310,7 @@ public class BatteryScript : MonoBehaviour
         }
     }
 
-    void StartDottedLineMovement()
+    public void StartDottedLineMovement()
     {
         if (powerLineToggle != null && powerLineToggle.linesParent != null)
         {
@@ -319,7 +326,7 @@ public class BatteryScript : MonoBehaviour
         }
     }
 
-    void TurnOffLights(GameObject buildingLights, string buildingName)
+    public void TurnOffLights(GameObject buildingLights, string buildingName)
     {
         if (buildingLights != null && buildingLights.activeSelf)
         {
@@ -328,7 +335,7 @@ public class BatteryScript : MonoBehaviour
         }
     }
 
-    private void UpdateSceneFromTime()
+    public void UpdateSceneFromTime()
     {
         
         currentBlockIndex = Mathf.FloorToInt(timer / colorInterval);
@@ -386,7 +393,7 @@ public class BatteryScript : MonoBehaviour
     }
 
 
-    void RemoveBlock()
+    public void RemoveBlock()
     {
         if (tilesPrefab == null)
         {
@@ -512,7 +519,7 @@ public class BatteryScript : MonoBehaviour
         batterySlider.value = 0f;
         UpdateStartStopButton();
     }
-    private void UpdateStartStopButton()
+    public void UpdateStartStopButton()
     {
         if (startStopButton != null && startStopButton.GetComponentInChildren<Text>() != null)
         {
@@ -523,10 +530,16 @@ public class BatteryScript : MonoBehaviour
             Debug.LogWarning("Start/Stop button or text component is missing!");
         }
     }
-    private string FormatTime(float time)
+    public string FormatTime(float time)
     {
         int minutes = Mathf.FloorToInt(time / 60f);
         int seconds = Mathf.FloorToInt(time % 60f);
         return $"{minutes:00}:{seconds:00}";
+    }
+    public void TurnOffLightsExternally()
+    {
+        TurnOffLights(garageLights, "Garage");
+        TurnOffLights(dataCentreLights, "Data Centre");
+        TurnOffLights(hospitalLights, "Hospital");
     }
 }
