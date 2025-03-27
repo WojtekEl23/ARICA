@@ -7246,6 +7246,21 @@ PrefabInstance:
       propertyPath: m_LocalPosition.z
       value: 0.22
       objectReference: {fileID: 0}
+    - target: {fileID: 7781035714413367956, guid: 3e12926662d89b840853c548e3287015,
+        type: 3}
+      propertyPath: m_LocalScale.x
+      value: 0.1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7781035714413367956, guid: 3e12926662d89b840853c548e3287015,
+        type: 3}
+      propertyPath: m_LocalScale.y
+      value: 0.1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7781035714413367956, guid: 3e12926662d89b840853c548e3287015,
+        type: 3}
+      propertyPath: m_LocalScale.z
+      value: 0.1
+      objectReference: {fileID: 0}
     m_RemovedComponents:
     - {fileID: 8262132334676899681, guid: 3e12926662d89b840853c548e3287015, type: 3}
     - {fileID: 6086490520328413944, guid: 3e12926662d89b840853c548e3287015, type: 3}

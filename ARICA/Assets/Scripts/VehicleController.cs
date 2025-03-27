@@ -8,7 +8,7 @@ public class VehicleController : MonoBehaviour
 {
     public Transform[] waypoints;
     private int currentWaypointIndex = 0;
-    public float speed = 5f;
+    public float speed = 1.5f;
     public Button toggleButton;
     private bool isMoving = false;
 
@@ -25,19 +25,33 @@ public class VehicleController : MonoBehaviour
         }
     }
 
-    void MoveVehicle()
+ void MoveVehicle()
+{
+    if (waypoints.Length == 0) return;
+
+    Transform targetWaypoint = waypoints[currentWaypointIndex];
+
+    // Move towards the current waypoint
+    transform.position = Vector3.MoveTowards(transform.position, targetWaypoint.position, speed * Time.deltaTime);
+
+    // Get direction to next waypoint
+    Vector3 direction = targetWaypoint.position - transform.position;
+    direction.y = 0; // Keep Y-axis stable to prevent spinning
+
+    // Only rotate if there's a significant direction change
+    if (direction.magnitude > 0.1f)
     {
-        if (waypoints.Length == 0) return;
-
-        Transform targetWaypoint = waypoints[currentWaypointIndex];
-        transform.position = Vector3.MoveTowards(transform.position, targetWaypoint.position, speed * Time.deltaTime);
-        transform.LookAt(targetWaypoint);
-
-        if (Vector3.Distance(transform.position, targetWaypoint.position) < 0.5f)
-        {
-            currentWaypointIndex = (currentWaypointIndex + 1) % waypoints.Length;
-        }
+        Quaternion targetRotation = Quaternion.LookRotation(direction);
+        transform.rotation = Quaternion.Slerp(transform.rotation, targetRotation, Time.deltaTime * 3f); // Smooth turn
     }
+
+    // Check if the vehicle reached the waypoint
+    if (Vector3.Distance(transform.position, targetWaypoint.position) < 0.1f)
+    {
+        currentWaypointIndex = (currentWaypointIndex + 1) % waypoints.Length;
+    }
+}
+
 
     public void ToggleMovement()
     {
