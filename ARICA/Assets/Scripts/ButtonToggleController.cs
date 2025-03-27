@@ -33,14 +33,13 @@ public class ButtonToggleController : MonoBehaviour
 
     public void RefreshButtonColour()
     {
-        // --- POWER BUTTON ---
         if (powerLineToggle.linesParent != null)
         {
             foreach (Transform line in powerLineToggle.linesParent.transform)
             {
                 isActive = line.gameObject.activeSelf;
                 Debug.Log($"Power Line '{line.name}' active: {isActive}");
-                break; // We only check the first line's state
+                break;
             }
 
             var colours = powerButton.colors;
@@ -57,7 +56,6 @@ public class ButtonToggleController : MonoBehaviour
             Debug.LogWarning("PowerLineToggle.linesParent is null!");
         }
 
-        // --- DATA BUTTON ---
         if (dataLineToggle.dataLinesParent != null)
         {
             foreach (Transform line in dataLineToggle.dataLinesParent.transform)
