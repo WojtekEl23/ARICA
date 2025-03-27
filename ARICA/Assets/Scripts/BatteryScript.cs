@@ -200,14 +200,14 @@ public class BatteryScript : MonoBehaviour
         {
             modelWasPresent = false;
             if (batteryUI != null) batteryUI.SetActive(false);
-            Debug.Log("Model destroyed ï¿½ hiding UI.");
+            Debug.Log("Model destroyed — hiding UI.");
         }
 
         if (tilesPrefab != null && !modelWasPresent)
         {
             modelWasPresent = true;
             if (batteryUI != null) batteryUI.SetActive(true);
-            Debug.Log("Model present ï¿½ showing UI.");
+            Debug.Log("Model present — showing UI.");
         }
 
         if (timerRunning)
