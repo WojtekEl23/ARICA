@@ -20,14 +20,14 @@ public class BatteryScript : MonoBehaviour
     public GameObject batteryUI;
     private bool modelWasPresent = false;
     public TMP_Text timerLabel;
-    private float timer = 0f;
+    public float timer = 0f;
     private bool timerRunning = false;
     private int currentBlockIndex = 0;
     private readonly string[] colorNames = { "Green", "Lime", "LightGreen", "LightRed", "Red" };
 
-    private GameObject garageLights;
-    private GameObject hospitalLights;
-    private GameObject dataCentreLights;
+    public GameObject garageLights;
+    public GameObject hospitalLights;
+    public GameObject dataCentreLights;
 
     public void OnEnable()
     {
@@ -69,7 +69,6 @@ public class BatteryScript : MonoBehaviour
             tilesPrefab = spawnedObject;
             Debug.Log("tilesPrefab assigned: " + tilesPrefab.name);
 
-            // Locate each building's light group inside the prefab
             garageLights = tilesPrefab.transform.Find("GarageLights")?.gameObject;
             hospitalLights = tilesPrefab.transform.Find("HospitalLights")?.gameObject;
             dataCentreLights = tilesPrefab.transform.Find("DataCentreLights")?.gameObject;
@@ -110,6 +109,12 @@ public class BatteryScript : MonoBehaviour
             attackTrigger.AssignBatteryScript(this);
             Debug.Log("BatteryScript assigned to CyberAttackTrigger.");
         }
+        BatteryFailureTrigger failureTrigger = FindObjectOfType<BatteryFailureTrigger>();
+        if (failureTrigger != null)
+        {
+            failureTrigger.AssignBatteryScript(this);
+            Debug.Log("BatteryScript assigned to BatteryFailureTrigger.");
+        }
 
 
     }
@@ -120,13 +125,13 @@ public class BatteryScript : MonoBehaviour
         {
             foreach (Transform line in powerLineToggle.linesParent.transform)
             {
-                // Check if it's DottedLine24 or DottedLine25
+
                 if (line.name == "DottedLine24" || line.name == "DottedLine25")
                 {
                     Renderer lineRenderer = line.GetComponent<Renderer>();
                     if (lineRenderer != null)
                     {
-                        line.gameObject.SetActive(true); // Make them visible
+                        line.gameObject.SetActive(true);
                         Debug.Log($"{line.name} is now visible.");
                     }
                 }
@@ -140,13 +145,12 @@ public class BatteryScript : MonoBehaviour
         {
             foreach (Transform line in powerLineToggle.linesParent.transform)
             {
-                // Check if it's DottedLine24 or DottedLine25
                 if (line.name == "DottedLine24" || line.name == "DottedLine25")
                 {
                     Renderer lineRenderer = line.GetComponent<Renderer>();
                     if (lineRenderer != null)
                     {
-                        line.gameObject.SetActive(false); // Make them invisible
+                        line.gameObject.SetActive(false);
                         Debug.Log($"{line.name} is now visible.");
                     }
                 }
@@ -156,7 +160,7 @@ public class BatteryScript : MonoBehaviour
 
     public void Start()
     {
-        ResetBattery(); // Ensure everything starts fresh
+        ResetBattery();
         UpdateStartStopButton();
 
         if (batterySlider != null)
@@ -220,7 +224,6 @@ public class BatteryScript : MonoBehaviour
                 RemoveBlock();
             }
 
-            // Turn off lights at specific times
             if (timer >= 25f) TurnOffLights(garageLights, "Garage");
             if (timer >= 45f) TurnOffLights(hospitalLights, "Hospital");
             if (timer >= 27f) TurnOffLights(dataCentreLights, "Data Centre");
@@ -272,11 +275,10 @@ public class BatteryScript : MonoBehaviour
         {
             foreach (Transform line in powerLineToggle.linesParent.transform)
             {
-                // Skip DottedLine24 and DottedLine25
                 if (line.name == "DottedLine24" || line.name == "DottedLine25")
                 {
                     Debug.Log($"Skipping {line.name}, it will keep moving.");
-                    continue; // Skip to the next iteration
+                    continue;
                 }
 
                 Renderer lineRenderer = line.GetComponent<Renderer>();
@@ -295,7 +297,6 @@ public class BatteryScript : MonoBehaviour
         {
             foreach (Transform line in powerLineToggle.linesParent.transform)
             {
-                // Skip DottedLine24 and DottedLine25
                 if (line.name == "DottedLine24" || line.name == "DottedLine25")
                 {
                     Renderer lineRenderer = line.GetComponent<Renderer>();
@@ -507,7 +508,6 @@ public class BatteryScript : MonoBehaviour
         currentBlockIndex = 0;
         timer = 0f;
 
-        // Turn all lights back on
         if (garageLights != null) garageLights.SetActive(true);
         if (hospitalLights != null) hospitalLights.SetActive(true);
         if (dataCentreLights != null) dataCentreLights.SetActive(true);
