@@ -6092,6 +6092,18 @@ RectTransform:
     type: 3}
   m_PrefabInstance: {fileID: 1707995499}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1707995501 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 5851579920011672420, guid: 94afc6ed5ceb3a44baa02e5ecca2df2e,
+    type: 3}
+  m_PrefabInstance: {fileID: 1707995499}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!114 &1707995502 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 7925216676935993081, guid: 94afc6ed5ceb3a44baa02e5ecca2df2e,
@@ -7166,6 +7178,11 @@ PrefabInstance:
       propertyPath: speed
       value: 1.2
       objectReference: {fileID: 0}
+    - target: {fileID: 1569683501788255395, guid: 3e12926662d89b840853c548e3287015,
+        type: 3}
+      propertyPath: toggleButton
+      value: 
+      objectReference: {fileID: 1707995501}
     - target: {fileID: 2066747624795517560, guid: 3e12926662d89b840853c548e3287015,
         type: 3}
       propertyPath: m_LocalPosition.z
