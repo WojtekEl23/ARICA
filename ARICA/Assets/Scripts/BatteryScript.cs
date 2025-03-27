@@ -212,12 +212,14 @@ public class BatteryScript : MonoBehaviour
 
         if (timerRunning)
         {
-            timer += Time.deltaTime;
+            float depletionRate = WeatherManager.CurrentWeather == WeatherType.Snow ? 2f : 1f;
+            timer += Time.deltaTime * depletionRate;
 
             if (!sliderBeingDragged)
             {
                 batterySlider.value = timer;
             }
+
 
             if (currentBlockIndex < colorNames.Length && timer >= (currentBlockIndex + 1) * colorInterval)
             {
