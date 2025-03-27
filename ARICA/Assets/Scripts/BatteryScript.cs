@@ -20,16 +20,16 @@ public class BatteryScript : MonoBehaviour
     public GameObject batteryUI;
     private bool modelWasPresent = false;
     public TMP_Text timerLabel;
-    private float timer = 0f;
+    public float timer = 0f;
     private bool timerRunning = false;
     private int currentBlockIndex = 0;
     private readonly string[] colorNames = { "Green", "Lime", "LightGreen", "LightRed", "Red" };
 
-    private GameObject garageLights;
-    private GameObject hospitalLights;
-    private GameObject dataCentreLights;
+    public GameObject garageLights;
+    public GameObject hospitalLights;
+    public GameObject dataCentreLights;
 
-    void OnEnable()
+    public void OnEnable()
     {
        
         if (objectSpawner != null)
@@ -45,7 +45,7 @@ public class BatteryScript : MonoBehaviour
         resetButton.onClick.AddListener(ResetBattery);
     }
 
-    void OnDisable()
+    public void OnDisable()
     {
         if (objectSpawner != null)
         {
@@ -56,7 +56,7 @@ public class BatteryScript : MonoBehaviour
         resetButton.onClick.RemoveListener(ResetBattery);
     }
 
-    private void OnTilesPrefabSpawned(GameObject spawnedObject)
+    public void OnTilesPrefabSpawned(GameObject spawnedObject)
     {
 
         tilesPrefab = spawnedObject;
@@ -69,7 +69,6 @@ public class BatteryScript : MonoBehaviour
             tilesPrefab = spawnedObject;
             Debug.Log("tilesPrefab assigned: " + tilesPrefab.name);
 
-            // Locate each building's light group inside the prefab
             garageLights = tilesPrefab.transform.Find("GarageLights")?.gameObject;
             hospitalLights = tilesPrefab.transform.Find("HospitalLights")?.gameObject;
             dataCentreLights = tilesPrefab.transform.Find("DataCentreLights")?.gameObject;
@@ -104,22 +103,35 @@ public class BatteryScript : MonoBehaviour
             batteryUI.SetActive(true);
         }
 
+        CyberAttackTrigger attackTrigger = FindObjectOfType<CyberAttackTrigger>();
+        if (attackTrigger != null)
+        {
+            attackTrigger.AssignBatteryScript(this);
+            Debug.Log("BatteryScript assigned to CyberAttackTrigger.");
+        }
+        BatteryFailureTrigger failureTrigger = FindObjectOfType<BatteryFailureTrigger>();
+        if (failureTrigger != null)
+        {
+            failureTrigger.AssignBatteryScript(this);
+            Debug.Log("BatteryScript assigned to BatteryFailureTrigger.");
+        }
+
 
     }
 
-    void ShowLastDottedLines()
+    public void ShowLastDottedLines()
     {
         if (powerLineToggle != null && powerLineToggle.linesParent != null)
         {
             foreach (Transform line in powerLineToggle.linesParent.transform)
             {
-                // Check if it's DottedLine24 or DottedLine25
+
                 if (line.name == "DottedLine24" || line.name == "DottedLine25")
                 {
                     Renderer lineRenderer = line.GetComponent<Renderer>();
                     if (lineRenderer != null)
                     {
-                        line.gameObject.SetActive(true); // Make them visible
+                        line.gameObject.SetActive(true);
                         Debug.Log($"{line.name} is now visible.");
                     }
                 }
@@ -127,19 +139,18 @@ public class BatteryScript : MonoBehaviour
         }
     }
 
-    void HideLastDottedLines()
+    public void HideLastDottedLines()
     {
         if (powerLineToggle != null && powerLineToggle.linesParent != null)
         {
             foreach (Transform line in powerLineToggle.linesParent.transform)
             {
-                // Check if it's DottedLine24 or DottedLine25
                 if (line.name == "DottedLine24" || line.name == "DottedLine25")
                 {
                     Renderer lineRenderer = line.GetComponent<Renderer>();
                     if (lineRenderer != null)
                     {
-                        line.gameObject.SetActive(false); // Make them invisible
+                        line.gameObject.SetActive(false);
                         Debug.Log($"{line.name} is now visible.");
                     }
                 }
@@ -147,9 +158,9 @@ public class BatteryScript : MonoBehaviour
         }
     }
 
-    void Start()
+    public void Start()
     {
-        ResetBattery(); // Ensure everything starts fresh
+        ResetBattery();
         UpdateStartStopButton();
 
         if (batterySlider != null)
@@ -174,7 +185,7 @@ public class BatteryScript : MonoBehaviour
         
     }
 
-    void Update()
+   public void Update()
     {
         if (timerLabel != null)
         {
@@ -213,7 +224,6 @@ public class BatteryScript : MonoBehaviour
                 RemoveBlock();
             }
 
-            // Turn off lights at specific times
             if (timer >= 25f) TurnOffLights(garageLights, "Garage");
             if (timer >= 45f) TurnOffLights(hospitalLights, "Hospital");
             if (timer >= 27f) TurnOffLights(dataCentreLights, "Data Centre");
@@ -227,7 +237,7 @@ public class BatteryScript : MonoBehaviour
       
     }
 
-    void StopDataLineMovement()
+    public void StopDataLineMovement()
     {
         if (dataLinesParent != null)
         {
@@ -242,7 +252,7 @@ public class BatteryScript : MonoBehaviour
             }
         }
     }
-    void StartDataLineMovement()
+    public void StartDataLineMovement()
     {
         if (dataLinesParent != null)
         {
@@ -259,17 +269,16 @@ public class BatteryScript : MonoBehaviour
     }
 
 
-    void StopDottedLineMovement()
+    public void StopDottedLineMovement()
     {
         if (powerLineToggle != null && powerLineToggle.linesParent != null)
         {
             foreach (Transform line in powerLineToggle.linesParent.transform)
             {
-                // Skip DottedLine24 and DottedLine25
                 if (line.name == "DottedLine24" || line.name == "DottedLine25")
                 {
                     Debug.Log($"Skipping {line.name}, it will keep moving.");
-                    continue; // Skip to the next iteration
+                    continue;
                 }
 
                 Renderer lineRenderer = line.GetComponent<Renderer>();
@@ -282,13 +291,12 @@ public class BatteryScript : MonoBehaviour
         }
     }
 
-    void StopBackupDottedLineMovement()
+    public void StopBackupDottedLineMovement()
     {
         if (powerLineToggle != null && powerLineToggle.linesParent != null)
         {
             foreach (Transform line in powerLineToggle.linesParent.transform)
             {
-                // Skip DottedLine24 and DottedLine25
                 if (line.name == "DottedLine24" || line.name == "DottedLine25")
                 {
                     Renderer lineRenderer = line.GetComponent<Renderer>();
@@ -303,7 +311,7 @@ public class BatteryScript : MonoBehaviour
         }
     }
 
-    void StartDottedLineMovement()
+    public void StartDottedLineMovement()
     {
         if (powerLineToggle != null && powerLineToggle.linesParent != null)
         {
@@ -319,7 +327,7 @@ public class BatteryScript : MonoBehaviour
         }
     }
 
-    void TurnOffLights(GameObject buildingLights, string buildingName)
+    public void TurnOffLights(GameObject buildingLights, string buildingName)
     {
         if (buildingLights != null && buildingLights.activeSelf)
         {
@@ -328,7 +336,7 @@ public class BatteryScript : MonoBehaviour
         }
     }
 
-    private void UpdateSceneFromTime()
+    public void UpdateSceneFromTime()
     {
         
         currentBlockIndex = Mathf.FloorToInt(timer / colorInterval);
@@ -386,7 +394,7 @@ public class BatteryScript : MonoBehaviour
     }
 
 
-    void RemoveBlock()
+    public void RemoveBlock()
     {
         if (tilesPrefab == null)
         {
@@ -500,7 +508,6 @@ public class BatteryScript : MonoBehaviour
         currentBlockIndex = 0;
         timer = 0f;
 
-        // Turn all lights back on
         if (garageLights != null) garageLights.SetActive(true);
         if (hospitalLights != null) hospitalLights.SetActive(true);
         if (dataCentreLights != null) dataCentreLights.SetActive(true);
@@ -512,7 +519,7 @@ public class BatteryScript : MonoBehaviour
         batterySlider.value = 0f;
         UpdateStartStopButton();
     }
-    private void UpdateStartStopButton()
+    public void UpdateStartStopButton()
     {
         if (startStopButton != null && startStopButton.GetComponentInChildren<Text>() != null)
         {
@@ -523,10 +530,16 @@ public class BatteryScript : MonoBehaviour
             Debug.LogWarning("Start/Stop button or text component is missing!");
         }
     }
-    private string FormatTime(float time)
+    public string FormatTime(float time)
     {
         int minutes = Mathf.FloorToInt(time / 60f);
         int seconds = Mathf.FloorToInt(time % 60f);
         return $"{minutes:00}:{seconds:00}";
+    }
+    public void TurnOffLightsExternally()
+    {
+        TurnOffLights(garageLights, "Garage");
+        TurnOffLights(dataCentreLights, "Data Centre");
+        TurnOffLights(hospitalLights, "Hospital");
     }
 }
