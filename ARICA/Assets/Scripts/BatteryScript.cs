@@ -66,6 +66,17 @@ public class BatteryScript : MonoBehaviour
 
         if (spawnedObject.name == "tiles configured(Clone)")
         {
+            CityInteractionManager interactionManager = FindObjectOfType<CityInteractionManager>();
+            if (interactionManager != null)
+            {
+                interactionManager.OnCityPrefabReady(spawnedObject);
+                Debug.Log("CityInteractionManager notified.");
+            }
+            else
+            {
+                Debug.LogWarning("CityInteractionManager not found in scene!");
+            }
+
             tilesPrefab = spawnedObject;
             Debug.Log("tilesPrefab assigned: " + tilesPrefab.name);
 
