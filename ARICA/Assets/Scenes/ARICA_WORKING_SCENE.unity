@@ -642,10 +642,10 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
-      - m_Target: {fileID: 0}
-        m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
-        m_MethodName: SetActive
-        m_Mode: 6
+      - m_Target: {fileID: 1710913679}
+        m_TargetAssemblyTypeName: CityInteractionManager, Assembly-CSharp
+        m_MethodName: SetInteractionMode
+        m_Mode: 3
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
@@ -935,6 +935,7 @@ GameObject:
   - component: {fileID: 377135684}
   - component: {fileID: 377135683}
   - component: {fileID: 377135682}
+  - component: {fileID: 377135685}
   m_Layer: 5
   m_Name: Free Mode
   m_TagString: Untagged
@@ -1007,11 +1008,10 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 2099970470}
-        m_TargetAssemblyTypeName: UnityEngine.XR.Interaction.Toolkit.Samples.ARStarterAssets.ARSampleMenuManager,
-          Unity.XR.Interaction.Toolkit.Samples.ARStarterAssets
-        m_MethodName: SetObjectToSpawn
-        m_Mode: 3
+      - m_Target: {fileID: 377135685}
+        m_TargetAssemblyTypeName: FreeModeHandler, Assembly-CSharp
+        m_MethodName: OnFreeModeButtonPressed
+        m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
@@ -1020,9 +1020,21 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+      - m_Target: {fileID: 1710913679}
+        m_TargetAssemblyTypeName: CityInteractionManager, Assembly-CSharp
+        m_MethodName: SetInteractionMode
+        m_Mode: 3
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 2
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
       - m_Target: {fileID: 0}
         m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
-        m_MethodName: SetActive
+        m_MethodName: 
         m_Mode: 6
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -1082,7 +1094,7 @@ MonoBehaviour:
         m_CallState: 2
       - m_Target: {fileID: 0}
         m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
-        m_MethodName: SetActive
+        m_MethodName: 
         m_Mode: 6
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -1091,18 +1103,6 @@ MonoBehaviour:
           m_FloatArgument: 0
           m_StringArgument: 
           m_BoolArgument: 0
-        m_CallState: 2
-      - m_Target: {fileID: 1150880564}
-        m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
-        m_MethodName: SetActive
-        m_Mode: 6
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 1
         m_CallState: 2
 --- !u!114 &377135683
 MonoBehaviour:
@@ -1142,6 +1142,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 377135680}
   m_CullTransparentMesh: 1
+--- !u!114 &377135685
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 377135680}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c66af7a28a755ee49817cd8d82baff4c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  batteryUI: {fileID: 888645210}
 --- !u!1 &425410336
 GameObject:
   m_ObjectHideFlags: 0
@@ -3776,7 +3789,7 @@ GameObject:
   - component: {fileID: 1150880567}
   - component: {fileID: 1150880566}
   m_Layer: 5
-  m_Name: SelectionBox
+  m_Name: SelectionBoxFreeMode
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -4335,14 +4348,14 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
-      - m_Target: {fileID: 0}
-        m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
-        m_MethodName: SetActive
-        m_Mode: 6
+      - m_Target: {fileID: 1710913679}
+        m_TargetAssemblyTypeName: CityInteractionManager, Assembly-CSharp
+        m_MethodName: SetInteractionMode
+        m_Mode: 3
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
+          m_IntArgument: 1
           m_FloatArgument: 0
           m_StringArgument: 
           m_BoolArgument: 0
@@ -5729,6 +5742,7 @@ MonoBehaviour:
   defaultFOV: 90
   zoomedFOV: 25
   zoomDuration: 5
+  currentMode: 0
 --- !u!4 &1710913680
 Transform:
   m_ObjectHideFlags: 0
@@ -5756,7 +5770,7 @@ GameObject:
   - component: {fileID: 1720856373}
   - component: {fileID: 1720856372}
   m_Layer: 5
-  m_Name: SelectionBox
+  m_Name: SelectionBoxDefault
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -6853,7 +6867,7 @@ GameObject:
   - component: {fileID: 2127327880}
   - component: {fileID: 2127327879}
   m_Layer: 5
-  m_Name: SelectionBox
+  m_Name: SelectionBoxInfoMode
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
