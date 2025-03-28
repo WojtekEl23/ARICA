@@ -19,10 +19,14 @@ public class WeatherManager : MonoBehaviour
     public CanvasGroup weatherPopupCanvasGroup;
     public BatteryScript batteryScript;
 
+    public static WeatherType CurrentWeather { get; private set; }
+
     private WeatherType currentWeather = WeatherType.Clear;
 
     void Start()
     {
+        CurrentWeather = currentWeather;
+
         if (weatherToggleButton != null)
             weatherToggleButton.onClick.AddListener(CycleWeather);
 
@@ -32,6 +36,8 @@ public class WeatherManager : MonoBehaviour
     void CycleWeather()
     {
         currentWeather = (WeatherType)(((int)currentWeather + 1) % System.Enum.GetValues(typeof(WeatherType)).Length);
+        CurrentWeather = currentWeather;
+
         Debug.Log("Weather changed to: " + currentWeather);
 
         if (batteryScript != null)
@@ -39,8 +45,26 @@ public class WeatherManager : MonoBehaviour
             batteryScript.ResetBattery();
         }
 
-        ShowWeatherPopup(currentWeather);
         UpdateWeatherButtonLabel();
+        ShowWeatherPopup(currentWeather);
+
+        if (batteryScript != null && batteryScript.tilesPrefab != null)
+        {
+            Transform snow = batteryScript.tilesPrefab.transform.Find("Snow");
+            if (snow != null)
+            {
+                snow.gameObject.SetActive(currentWeather == WeatherType.Snow);
+                Debug.Log("Snow GameObject toggled based on weather.");
+            }
+            else
+            {
+                Debug.LogWarning("Snow GameObject not found under tilesPrefab.");
+            }
+        }
+        else
+        {
+            Debug.LogWarning("tilesPrefab is null in WeatherManager.");
+        }
     }
 
     void UpdateWeatherButtonLabel()
@@ -75,7 +99,7 @@ public class WeatherManager : MonoBehaviour
                 break;
             case WeatherType.Snow:
                 weatherPopupTitleText.text = "Snowy Weather";
-                weatherPopupDescriptionText.text = "Data lines slower, lights last longer.";
+                weatherPopupDescriptionText.text = "The Batteries have frozen and are performing at 50% efficiency, the city will stop operating twice as fast.";
                 break;
         }
 
