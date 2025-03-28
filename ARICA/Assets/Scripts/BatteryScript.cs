@@ -200,14 +200,14 @@ public class BatteryScript : MonoBehaviour
         {
             modelWasPresent = false;
             if (batteryUI != null) batteryUI.SetActive(false);
-            Debug.Log("Model destroyed — hiding UI.");
+            Debug.Log("Model destroyed ï¿½ hiding UI.");
         }
 
         if (tilesPrefab != null && !modelWasPresent)
         {
             modelWasPresent = true;
             if (batteryUI != null) batteryUI.SetActive(true);
-            Debug.Log("Model present — showing UI.");
+            Debug.Log("Model present ï¿½ showing UI.");
         }
 
         if (timerRunning)
@@ -215,11 +215,11 @@ public class BatteryScript : MonoBehaviour
             float depletionRate = WeatherManager.CurrentWeather == WeatherType.Snow ? 2f : 1f;
             timer += Time.deltaTime * depletionRate;
 
+
             if (!sliderBeingDragged)
             {
                 batterySlider.value = timer;
             }
-
 
             if (currentBlockIndex < colorNames.Length && timer >= (currentBlockIndex + 1) * colorInterval)
             {
