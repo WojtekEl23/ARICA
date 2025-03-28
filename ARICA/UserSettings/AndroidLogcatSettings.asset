@@ -1,9 +1,9 @@
 {
-    "m_SelectedDeviceId": "b082aacd",
+    "m_SelectedDeviceId": "RF8M21H0DAM",
     "m_SelectedProcess": {
-        "deviceId": "b082aacd",
+        "deviceId": "RF8M21H0DAM",
         "name": "com.unity.template.ar_mobile",
-        "processId": 31265,
+        "processId": 25029,
         "exited": false
     },
     "m_SelectedPriority": 0,
@@ -240,6 +240,12 @@
             "deviceId": "RF8M21H0DAM",
             "name": "com.unity.template.ar_mobile",
             "processId": 9286,
+            "exited": false
+        },
+        {
+            "deviceId": "RF8M21H0DAM",
+            "name": "com.unity.template.ar_mobile",
+            "processId": 25029,
             "exited": false
         },
         {

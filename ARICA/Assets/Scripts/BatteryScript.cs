@@ -66,6 +66,17 @@ public class BatteryScript : MonoBehaviour
 
         if (spawnedObject.name == "tiles configured(Clone)")
         {
+            CityInteractionManager interactionManager = FindObjectOfType<CityInteractionManager>();
+            if (interactionManager != null)
+            {
+                interactionManager.OnCityPrefabReady(spawnedObject);
+                Debug.Log("CityInteractionManager notified.");
+            }
+            else
+            {
+                Debug.LogWarning("CityInteractionManager not found in scene!");
+            }
+
             tilesPrefab = spawnedObject;
             Debug.Log("tilesPrefab assigned: " + tilesPrefab.name);
 
@@ -200,19 +211,21 @@ public class BatteryScript : MonoBehaviour
         {
             modelWasPresent = false;
             if (batteryUI != null) batteryUI.SetActive(false);
-            Debug.Log("Model destroyed — hiding UI.");
+            Debug.Log("Model destroyed ï¿½ hiding UI.");
         }
 
         if (tilesPrefab != null && !modelWasPresent)
         {
             modelWasPresent = true;
             if (batteryUI != null) batteryUI.SetActive(true);
-            Debug.Log("Model present — showing UI.");
+            Debug.Log("Model present ï¿½ showing UI.");
         }
 
         if (timerRunning)
         {
-            timer += Time.deltaTime;
+            float depletionRate = WeatherManager.CurrentWeather == WeatherType.Snow ? 2f : 1f;
+            timer += Time.deltaTime * depletionRate;
+
 
             if (!sliderBeingDragged)
             {
