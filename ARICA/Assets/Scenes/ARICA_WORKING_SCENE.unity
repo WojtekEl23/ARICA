@@ -1635,7 +1635,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: 153}
+  m_AnchoredPosition: {x: 0, y: 158}
   m_SizeDelta: {x: 200, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &444751517
@@ -2317,6 +2317,10 @@ PrefabInstance:
         type: 3}
       insertIndex: -1
       addedObject: {fileID: 694983361}
+    - targetCorrespondingSourceObject: {fileID: 4225236610900732791, guid: dfd1219dd5788964184ad3dee625e23c,
+        type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 694983363}
   m_SourcePrefab: {fileID: 100100000, guid: dfd1219dd5788964184ad3dee625e23c, type: 3}
 --- !u!1 &694983360 stripped
 GameObject:
@@ -2336,6 +2340,18 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3b38975d4d85e7e48bd8b5a7c9df4f49, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!114 &694983363
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 694983360}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2a876a4774f2e5249b28dc1971ca7440, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
   objectSpawner: {fileID: 436358033}
   tilesPrefab: {fileID: 0}
   startStopButton: {fileID: 0}
@@ -2348,6 +2364,10 @@ MonoBehaviour:
   batterySlider: {fileID: 1543101036}
   batteryUI: {fileID: 888645210}
   timerLabel: {fileID: 949445614}
+  timer: 0
+  garageLights: {fileID: 0}
+  hospitalLights: {fileID: 0}
+  dataCentreLights: {fileID: 0}
 --- !u!1 &695189459
 GameObject:
   m_ObjectHideFlags: 0
@@ -4564,8 +4584,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: -18}
-  m_SizeDelta: {x: 200, y: 50}
+  m_AnchoredPosition: {x: -0.000040054, y: -127}
+  m_SizeDelta: {x: 214.449, y: 100.36}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &1077993440
 CanvasRenderer:
@@ -5988,7 +6008,7 @@ MonoBehaviour:
   weatherPopupTitleText: {fileID: 444751518}
   weatherPopupDescriptionText: {fileID: 1077993441}
   weatherPopupCanvasGroup: {fileID: 1870983629}
-  batteryScript: {fileID: 694983361}
+  batteryScript: {fileID: 694983363}
 --- !u!4 &1480284385
 Transform:
   m_ObjectHideFlags: 0
@@ -7041,8 +7061,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 0, y: 136.1}
-  m_SizeDelta: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 0, y: 108.600006}
+  m_SizeDelta: {x: 55.5042, y: 241.8022}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1870983627
 MonoBehaviour:
