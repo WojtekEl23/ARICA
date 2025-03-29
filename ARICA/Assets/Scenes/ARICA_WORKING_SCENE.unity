@@ -3780,11 +3780,61 @@ PrefabInstance:
       propertyPath: m_IsActive
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 6484266432659361884, guid: 89724ef1149ba3348a9bf53a9f05aeb3,
+        type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6484266432659361884, guid: 89724ef1149ba3348a9bf53a9f05aeb3,
+        type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6484266432659361884, guid: 89724ef1149ba3348a9bf53a9f05aeb3,
+        type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 1750957073}
+    - target: {fileID: 6484266432659361884, guid: 89724ef1149ba3348a9bf53a9f05aeb3,
+        type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 6484266432659361884, guid: 89724ef1149ba3348a9bf53a9f05aeb3,
+        type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: ResetARSession
+      objectReference: {fileID: 0}
+    - target: {fileID: 6484266432659361884, guid: 89724ef1149ba3348a9bf53a9f05aeb3,
+        type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: ARSessionResetter, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 6484266432659361884, guid: 89724ef1149ba3348a9bf53a9f05aeb3,
+        type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
+      objectReference: {fileID: 0}
+    - target: {fileID: 6612034323250480686, guid: 89724ef1149ba3348a9bf53a9f05aeb3,
+        type: 3}
+      propertyPath: m_Name
+      value: Raycast Reset
+      objectReference: {fileID: 0}
+    - target: {fileID: 7356039161636969452, guid: 89724ef1149ba3348a9bf53a9f05aeb3,
+        type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 21300000, guid: 3a4b02f0d013240a6bf58a4ffc88d105,
+        type: 3}
     m_RemovedComponents: []
     m_RemovedGameObjects:
     - {fileID: 4084089993203891200, guid: 89724ef1149ba3348a9bf53a9f05aeb3, type: 3}
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 6612034323250480686, guid: 89724ef1149ba3348a9bf53a9f05aeb3,
+        type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1750957073}
   m_SourcePrefab: {fileID: 100100000, guid: 89724ef1149ba3348a9bf53a9f05aeb3, type: 3}
 --- !u!1001 &1197615803
 PrefabInstance:
@@ -5474,6 +5524,25 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1720856370}
   m_CullTransparentMesh: 1
+--- !u!1 &1750957067 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 6612034323250480686, guid: 89724ef1149ba3348a9bf53a9f05aeb3,
+    type: 3}
+  m_PrefabInstance: {fileID: 1163416255}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1750957073
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1750957067}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a3449453757ce4548ab1dfe93b9f1bf3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  arSession: {fileID: 702413258}
 --- !u!1 &1785409643
 GameObject:
   m_ObjectHideFlags: 0
