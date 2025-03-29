@@ -1,13 +1,13 @@
 using UnityEngine;
 using System.Collections;
-using UnityEngine.UI;
 
 public class BatteryFailureTrigger : MonoBehaviour
 {
-    public Button batteryFailButton;
     private BatteryScript batteryScript;
 
     private bool failureStarted = false;
+
+    [Header("Failure Settings")]
     public float batteryDrainTime = 5f;
     public float shutdownTime = 10f;
     public float resetDelay = 10f;
@@ -15,9 +15,9 @@ public class BatteryFailureTrigger : MonoBehaviour
 
     void Start()
     {
-        if (batteryFailButton != null)
+        if (batteryScript == null)
         {
-            batteryFailButton.onClick.AddListener(StartBatteryDepletion);
+            batteryScript = FindObjectOfType<BatteryScript>();
         }
     }
 
@@ -26,19 +26,18 @@ public class BatteryFailureTrigger : MonoBehaviour
         batteryScript = script;
     }
 
-    void StartBatteryDepletion()
+    public void StartBatteryDepletion()
     {
         if (!failureStarted && batteryScript != null)
         {
-            Debug.Log("Accelerated battery depletion triggered.");
+            failureStarted = true;
+            Debug.Log($"{gameObject.name} triggered accelerated battery depletion.");
             StartCoroutine(FastBatteryDepletionSequence());
         }
     }
 
     IEnumerator FastBatteryDepletionSequence()
     {
-        failureStarted = true;
-
         float blockInterval = batteryDrainTime / 5f;
         int blocksRemoved = 0;
 

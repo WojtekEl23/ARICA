@@ -1,21 +1,21 @@
 using UnityEngine;
 using System.Collections;
-using UnityEngine.UI;
 
 public class CyberAttackTrigger : MonoBehaviour
 {
-    public Button warningButton;
     private BatteryScript batteryScript;
 
     private bool attackInProgress = false;
+
+    [Header("Attack Settings")]
     public float attackDelay = 10f;
     public float resetDelay = 10f;
 
     void Start()
     {
-        if (warningButton != null)
+        if (batteryScript == null)
         {
-            warningButton.onClick.AddListener(TriggerAttack);
+            batteryScript = FindObjectOfType<BatteryScript>();
         }
     }
 
@@ -24,13 +24,15 @@ public class CyberAttackTrigger : MonoBehaviour
         batteryScript = script;
     }
 
-    void TriggerAttack()
+    public void TriggerAttack()
     {
         if (!attackInProgress && batteryScript != null)
         {
+            attackInProgress = true;
+
             // Immediate effects
             batteryScript.TurnOffLights(batteryScript.dataCentreLights, "Data Centre");
-            batteryScript.StopDataLineMovement(); // <--- Stop data lines right away
+            batteryScript.StopDataLineMovement();
 
             StartCoroutine(ExecuteAttackAfterDelay());
         }
@@ -38,22 +40,21 @@ public class CyberAttackTrigger : MonoBehaviour
 
     IEnumerator ExecuteAttackAfterDelay()
     {
-        attackInProgress = true;
         Debug.Log($"Cyberattack countdown started: {attackDelay} seconds...");
         yield return new WaitForSeconds(attackDelay);
 
-        // Delayed shutdown
+        // Delayed effects
         batteryScript.StopDottedLineMovement();
         batteryScript.StopBackupDottedLineMovement();
         batteryScript.ShowLastDottedLines();
         batteryScript.TurnOffLightsExternally();
 
         Debug.Log("Cyberattack executed. Waiting before reset...");
-
         yield return new WaitForSeconds(resetDelay);
 
         batteryScript.ResetBattery();
         attackInProgress = false;
+
         Debug.Log("System reset after cyberattack.");
     }
 }
