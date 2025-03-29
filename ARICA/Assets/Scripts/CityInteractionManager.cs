@@ -32,6 +32,9 @@ public class CityInteractionManager : MonoBehaviour
     [Header("Interaction Mode")]
     public CityInteractionMode currentMode = CityInteractionMode.Default;
 
+    [Header("Battery UI")]
+    public GameObject batteryUI;
+
     private Coroutine zoomCoroutine;
     private Quaternion defaultCameraRotation;
     private bool isZoomedIn = false;
@@ -177,6 +180,12 @@ public class CityInteractionManager : MonoBehaviour
         currentMode = (CityInteractionMode)modeIndex;
         Debug.Log("Mode set to: " + currentMode);
 
+        if (batteryUI != null)
+        {
+            bool shouldShowBatteryUI = buildingsAreReady && currentMode == CityInteractionMode.Default;
+            batteryUI.SetActive(shouldShowBatteryUI);
+        }
+
         bool enableColliders = currentMode == CityInteractionMode.Info || currentMode == CityInteractionMode.Free;
 
         if (buildingColliders != null)
@@ -187,4 +196,5 @@ public class CityInteractionManager : MonoBehaviour
             }
         }
     }
+
 }
