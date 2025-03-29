@@ -23,6 +23,12 @@ public class CityInteractionManager : MonoBehaviour
     public GameObject infoPanel;
     public TMP_Text titleText;
     public TMP_Text descriptionText;
+    public GameObject batteryUI;
+
+    [Header("Selection Box UI")]
+    public GameObject selectionBoxDefault;
+    public GameObject selectionBoxInfo;
+    public GameObject selectionBoxFree;
 
     [Header("Zoom Settings")]
     public float defaultFOV = 60f;
@@ -31,9 +37,6 @@ public class CityInteractionManager : MonoBehaviour
 
     [Header("Interaction Mode")]
     public CityInteractionMode currentMode = CityInteractionMode.Default;
-
-    [Header("Battery UI")]
-    public GameObject batteryUI;
 
     private Coroutine zoomCoroutine;
     private Quaternion defaultCameraRotation;
@@ -54,7 +57,6 @@ public class CityInteractionManager : MonoBehaviour
         defaultCameraRotation = arCamera.transform.rotation;
         infoPanel.SetActive(false);
 
-        // Auto-find building colliders
         buildingColliders = GameObject.FindGameObjectsWithTag("Building")
             .Select(b => b.GetComponent<Collider>())
             .Where(c => c != null)
@@ -96,7 +98,6 @@ public class CityInteractionManager : MonoBehaviour
 
             if (currentMode == CityInteractionMode.Free)
             {
-                // Factory = Battery Failure
                 if (hitObject.GetComponent<FactoryMarker>() != null)
                 {
                     var batteryTrigger = hitObject.GetComponent<BatteryFailureTrigger>();
@@ -107,7 +108,6 @@ public class CityInteractionManager : MonoBehaviour
                     return;
                 }
 
-                // Data Center = Cyber Attack
                 if (hitObject.GetComponent<DataMarker>() != null)
                 {
                     var cyberTrigger = hitObject.GetComponent<CyberAttackTrigger>();
@@ -144,14 +144,12 @@ public class CityInteractionManager : MonoBehaviour
     IEnumerator SmoothFOVZoom(float fromFOV, float toFOV)
     {
         float elapsed = 0f;
-
         while (elapsed < zoomDuration)
         {
             arCamera.fieldOfView = Mathf.Lerp(fromFOV, toFOV, elapsed / zoomDuration);
             elapsed += Time.deltaTime;
             yield return null;
         }
-
         arCamera.fieldOfView = toFOV;
     }
 
@@ -180,10 +178,27 @@ public class CityInteractionManager : MonoBehaviour
         currentMode = (CityInteractionMode)modeIndex;
         Debug.Log("Mode set to: " + currentMode);
 
+        
         if (batteryUI != null)
+            batteryUI.SetActive(buildingsAreReady && currentMode == CityInteractionMode.Default);
+
+        
+        if (selectionBoxDefault != null) selectionBoxDefault.SetActive(false);
+        if (selectionBoxInfo != null) selectionBoxInfo.SetActive(false);
+        if (selectionBoxFree != null) selectionBoxFree.SetActive(false);
+
+        
+        switch (currentMode)
         {
-            bool shouldShowBatteryUI = buildingsAreReady && currentMode == CityInteractionMode.Default;
-            batteryUI.SetActive(shouldShowBatteryUI);
+            case CityInteractionMode.Default:
+                if (selectionBoxDefault != null) selectionBoxDefault.SetActive(true);
+                break;
+            case CityInteractionMode.Info:
+                if (selectionBoxInfo != null) selectionBoxInfo.SetActive(true);
+                break;
+            case CityInteractionMode.Free:
+                if (selectionBoxFree != null) selectionBoxFree.SetActive(true);
+                break;
         }
 
         bool enableColliders = currentMode == CityInteractionMode.Info || currentMode == CityInteractionMode.Free;
@@ -191,10 +206,7 @@ public class CityInteractionManager : MonoBehaviour
         if (buildingColliders != null)
         {
             foreach (var col in buildingColliders)
-            {
                 col.enabled = enableColliders;
-            }
         }
     }
-
 }
