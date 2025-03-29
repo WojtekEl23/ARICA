@@ -9,6 +9,9 @@ public class ButtonToggleController : MonoBehaviour
     public Button dataButton;
     public DataLineToggle dataLineToggle;
 
+    public Button peopleButton;          
+    public GameObject peopleGroup;            
+
     private Color activeColour = new Color(0f, 0.8f, 0f);
     private Color inactiveColour = new Color(0.8f, 0f, 0f);
 
@@ -31,6 +34,15 @@ public class ButtonToggleController : MonoBehaviour
         RefreshButtonColour();
     }
 
+    public void OnPeopleButtonPressed()
+    {
+        if (peopleGroup != null)
+        {
+            peopleGroup.SetActive(!peopleGroup.activeSelf);
+            RefreshButtonColour();
+        }
+    }
+
     public void RefreshButtonColour()
     {
         // --- POWER BUTTON ---
@@ -39,8 +51,7 @@ public class ButtonToggleController : MonoBehaviour
             foreach (Transform line in powerLineToggle.linesParent.transform)
             {
                 isActive = line.gameObject.activeSelf;
-                Debug.Log($"Power Line '{line.name}' active: {isActive}");
-                break; // We only check the first line's state
+                break;
             }
 
             var colours = powerButton.colors;
@@ -50,11 +61,6 @@ public class ButtonToggleController : MonoBehaviour
             colours.pressedColor = desiredColour;
             colours.selectedColor = desiredColour;
             powerButton.colors = colours;
-            Debug.Log($"Power Button Color set to: {(isActive ? "Green" : "Red")}");
-        }
-        else
-        {
-            Debug.LogWarning("PowerLineToggle.linesParent is null!");
         }
 
         // --- DATA BUTTON ---
@@ -63,7 +69,6 @@ public class ButtonToggleController : MonoBehaviour
             foreach (Transform line in dataLineToggle.dataLinesParent.transform)
             {
                 isActive = line.gameObject.activeSelf;
-                Debug.Log($"Data Line '{line.name}' active: {isActive}");
                 break;
             }
 
@@ -74,11 +79,20 @@ public class ButtonToggleController : MonoBehaviour
             colours.pressedColor = desiredColour;
             colours.selectedColor = desiredColour;
             dataButton.colors = colours;
-            Debug.Log($"Data Button Color set to: {(isActive ? "Green" : "Red")}");
         }
-        else
+
+        // --- PEOPLE BUTTON ---
+        if (peopleGroup != null && peopleButton != null)
         {
-            Debug.LogWarning("DataLineToggle.dataLinesParent is null!");
+            isActive = peopleGroup.activeSelf;
+
+            var colours = peopleButton.colors;
+            Color desiredColour = isActive ? activeColour : inactiveColour;
+            colours.normalColor = desiredColour;
+            colours.highlightedColor = desiredColour;
+            colours.pressedColor = desiredColour;
+            colours.selectedColor = desiredColour;
+            peopleButton.colors = colours;
         }
     }
 }
