@@ -1209,7 +1209,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 0.02, y: 0.02, z: 0.02}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 903936385}
@@ -3407,6 +3407,95 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 820290883}
   m_CullTransparentMesh: 1
+--- !u!1001 &821518930
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 1023110531}
+    m_Modifications:
+    - target: {fileID: -8679921383154817045, guid: e72b2a95bda608e449a8bbeb7428e5e5,
+        type: 3}
+      propertyPath: m_LocalScale.x
+      value: 0.1
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: e72b2a95bda608e449a8bbeb7428e5e5,
+        type: 3}
+      propertyPath: m_LocalScale.y
+      value: 0.1
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: e72b2a95bda608e449a8bbeb7428e5e5,
+        type: 3}
+      propertyPath: m_LocalScale.z
+      value: 0.1
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: e72b2a95bda608e449a8bbeb7428e5e5,
+        type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -0.29947197
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: e72b2a95bda608e449a8bbeb7428e5e5,
+        type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -0.5038975
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: e72b2a95bda608e449a8bbeb7428e5e5,
+        type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0.13543354
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: e72b2a95bda608e449a8bbeb7428e5e5,
+        type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.7071068
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: e72b2a95bda608e449a8bbeb7428e5e5,
+        type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: e72b2a95bda608e449a8bbeb7428e5e5,
+        type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0.7071068
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: e72b2a95bda608e449a8bbeb7428e5e5,
+        type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: e72b2a95bda608e449a8bbeb7428e5e5,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: e72b2a95bda608e449a8bbeb7428e5e5,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: e72b2a95bda608e449a8bbeb7428e5e5,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: e72b2a95bda608e449a8bbeb7428e5e5,
+        type: 3}
+      propertyPath: m_Name
+      value: Helicopter
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: e72b2a95bda608e449a8bbeb7428e5e5, type: 3}
+--- !u!4 &821518931 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: e72b2a95bda608e449a8bbeb7428e5e5,
+    type: 3}
+  m_PrefabInstance: {fileID: 821518930}
+  m_PrefabAsset: {fileID: 0}
 --- !u!114 &845797601 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 741238500316758436, guid: d2edbb39db606e54087cbc7bd1ba3235,
@@ -4006,6 +4095,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1023110531}
+  - component: {fileID: 1023110532}
   m_Layer: 0
   m_Name: HelicopterController
   m_TagString: Untagged
@@ -4022,12 +4112,29 @@ Transform:
   m_GameObject: {fileID: 1023110530}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 396.21692, y: 330.21912, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalPosition: {x: -0.001702741, y: 0.0578073, z: 0.0068454}
+  m_LocalScale: {x: 0.1, y: 0.1, z: 0.1}
   m_ConstrainProportionsScale: 0
-  m_Children: []
+  m_Children:
+  - {fileID: 821518931}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1023110532
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1023110530}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 25ca366dfcd7af04d91d7ded3ef61fcc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  speed: 1.2
+  rotationSpeed: 5
+  altitude: 0.8
+  moveRange: 0.5
 --- !u!1 &1024622693
 GameObject:
   m_ObjectHideFlags: 0
