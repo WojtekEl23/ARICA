@@ -4,7 +4,11 @@ using UnityEngine.UI;
 public class PeopleController : MonoBehaviour
 {
     public Toggle peopleToggle;
+    public Button peopleToggleButton;
     private GameObject peopleGroup;
+
+    private Color activeColour = new Color(0f, 0.8f, 0f); // Green
+    private Color inactiveColour = new Color(0.8f, 0f, 0f); // Red
 
     void Start()
     {
@@ -12,6 +16,7 @@ public class PeopleController : MonoBehaviour
         {
             peopleToggle.onValueChanged.AddListener(TogglePeopleVisibility);
         }
+        RefreshButtonColor();
     }
 
     public void SetTilesPrefab(GameObject tilesPrefab)
@@ -20,6 +25,7 @@ public class PeopleController : MonoBehaviour
         if (people != null)
         {
             peopleGroup = people.gameObject;
+            RefreshButtonColor();
         }
         else
         {
@@ -33,6 +39,7 @@ public class PeopleController : MonoBehaviour
         if (peopleGroup != null)
         {
             peopleGroup.SetActive(isVisible);
+            RefreshButtonColor();
         }
     }
 
@@ -41,8 +48,28 @@ public class PeopleController : MonoBehaviour
     if (peopleGroup == null) return;
 
     bool isActive = peopleGroup.activeSelf;
-    peopleGroup.SetActive(!isActive);
-}
+        peopleGroup.SetActive(!isActive);
+        RefreshButtonColor();
+    }
+
+    private void RefreshButtonColor()
+    {
+        if (peopleToggleButton == null || peopleGroup == null) return;
+
+        bool isActive = peopleGroup.activeSelf;
+        var colors = peopleToggleButton.colors;
+
+        Color targetColor = isActive ? activeColour : inactiveColour;
+
+        colors.normalColor = targetColor;
+        colors.highlightedColor = targetColor;
+        colors.pressedColor = targetColor;
+        colors.selectedColor = targetColor;
+
+        peopleToggleButton.colors = colors;
+
+        Debug.Log($"[PeopleController] Button color set to {(isActive ? "Green" : "Red")}");
+    }
 
 
 }
