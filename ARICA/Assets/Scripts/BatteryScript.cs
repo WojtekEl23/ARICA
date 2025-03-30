@@ -6,7 +6,7 @@ using TMPro;
 
 public class BatteryScript : MonoBehaviour
 {
-    public ObjectSpawner objectSpawner; 
+    public ObjectSpawner objectSpawner;
     public GameObject tilesPrefab;
     public Button startStopButton;
     public Button resetButton;
@@ -31,7 +31,7 @@ public class BatteryScript : MonoBehaviour
 
     public void OnEnable()
     {
-       
+
         if (objectSpawner != null)
         {
             objectSpawner.objectSpawned += OnTilesPrefabSpawned;
@@ -60,6 +60,9 @@ public class BatteryScript : MonoBehaviour
     {
         tilesPrefab = spawnedObject;
         modelWasPresent = true;
+
+
+        FindObjectOfType<PeopleController>()?.SetTilesPrefab(spawnedObject);
 
         if (spawnedObject.name == "tiles configured(Clone)")
         {
@@ -367,7 +370,7 @@ public class BatteryScript : MonoBehaviour
 
     public void UpdateSceneFromTime()
     {
-        
+
         currentBlockIndex = Mathf.FloorToInt(timer / colorInterval);
 
         for (int i = 0; i < colorNames.Length; i++)
@@ -385,12 +388,12 @@ public class BatteryScript : MonoBehaviour
             }
         }
 
-       
+
         if (garageLights != null) garageLights.SetActive(timer < 25f);
         if (hospitalLights != null) hospitalLights.SetActive(timer < 45f);
         if (dataCentreLights != null) dataCentreLights.SetActive(timer < 27f);
 
-        
+
         if (dataLinesParent != null)
         {
             bool move = timer < 24f;
@@ -402,7 +405,7 @@ public class BatteryScript : MonoBehaviour
             }
         }
 
-        
+
         if (powerLineToggle?.linesParent != null)
         {
             foreach (Transform line in powerLineToggle.linesParent.transform)
@@ -490,7 +493,7 @@ public class BatteryScript : MonoBehaviour
         batterySlider.minValue = 0f;
         batterySlider.maxValue = 45f;
         UpdateStartStopButton();
-        
+
     }
     public void OnSliderValueChanged(float value)
     {
@@ -613,7 +616,7 @@ public class BatteryScript : MonoBehaviour
     {
         Debug.Log("Starting battery fill over time...");
 
-        for (int i = colorNames.Length - 1; i >= 0; i--) 
+        for (int i = colorNames.Length - 1; i >= 0; i--)
         {
             string groupName = colorNames[i] + "_Slots";
             Transform group = tilesPrefab.transform.Find(groupName);
@@ -627,14 +630,14 @@ public class BatteryScript : MonoBehaviour
             }
 
             Debug.Log("Enabled: " + groupName);
-            yield return new WaitForSeconds(1f); 
+            yield return new WaitForSeconds(1f);
         }
 
         Debug.Log("Battery fully filled over time.");
     }
     private IEnumerator DelayedBatteryCheck()
     {
-        yield return null; 
+        yield return null;
 
         if (AllBatteryBlocksHidden())
         {
