@@ -930,6 +930,10 @@ MonoBehaviour:
   accessibleIconColor: {r: 1, g: 1, b: 1, a: 1}
   isAccessibilityOn: 0
   rootUI: {fileID: 2099970465}
+  excludedObjects:
+  - {fileID: 1720856370}
+  - {fileID: 1150880564}
+  - {fileID: 2127327877}
 --- !u!4 &365624881
 Transform:
   m_ObjectHideFlags: 0
@@ -6551,9 +6555,9 @@ MonoBehaviour:
   modePopupTitleText: {fileID: 444751518}
   modePopupDescriptionText: {fileID: 1077993441}
   modePopupCanvasGroup: {fileID: 1870983629}
-  selectionBoxDefault: {fileID: 0}
-  selectionBoxInfo: {fileID: 0}
-  selectionBoxFree: {fileID: 0}
+  selectionBoxDefault: {fileID: 1720856370}
+  selectionBoxInfo: {fileID: 2127327877}
+  selectionBoxFree: {fileID: 1150880564}
   defaultFOV: 90
   zoomedFOV: 25
   zoomDuration: 5

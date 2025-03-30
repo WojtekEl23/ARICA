@@ -13,6 +13,17 @@ public class ARSessionResetter : MonoBehaviour
 
     IEnumerator ResetRoutine()
     {
+        BatteryScript batteryScript = FindObjectOfType<BatteryScript>();
+        if (batteryScript != null && batteryScript.tilesPrefab != null)
+        {
+            Destroy(batteryScript.tilesPrefab);
+            Debug.Log("[ARSessionResetter] Destroyed spawned tilesPrefab.");
+        }
+        else
+        {
+            Debug.Log("[ARSessionResetter] No tilesPrefab found to destroy.");
+        }
+
         arSession.Reset();
         yield return null;
     }
