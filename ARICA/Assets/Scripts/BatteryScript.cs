@@ -25,6 +25,10 @@ public class BatteryScript : MonoBehaviour
     private int currentBlockIndex = 0;
     private readonly string[] colorNames = { "Green", "Lime", "LightGreen", "LightRed", "Red" };
 
+    public Image iconImage;
+    public Sprite playCircle;
+    public Sprite stopCircle;
+
     public GameObject garageLights;
     public GameObject hospitalLights;
     public GameObject dataCentreLights;
@@ -473,6 +477,7 @@ public class BatteryScript : MonoBehaviour
         {
             StopBatteryTimer();
         }
+        UpdateStartStopButton();
     }
 
     public void StartBatteryTimer()
@@ -552,15 +557,16 @@ public class BatteryScript : MonoBehaviour
     }
     public void UpdateStartStopButton()
     {
-        if (startStopButton != null && startStopButton.GetComponentInChildren<Text>() != null)
+        if (iconImage != null && playCircle != null && stopCircle != null)
         {
-            startStopButton.GetComponentInChildren<Text>().text = timerRunning ? "Stop" : "Start";
+            iconImage.sprite = timerRunning ? stopCircle : playCircle;
         }
         else
         {
-            Debug.Log("Start/Stop button or text component is missing!");
+            Debug.LogWarning("Icon image or sprites not assigned!");
         }
     }
+
     public string FormatTime(float time)
     {
         int minutes = Mathf.FloorToInt(time / 60f);
