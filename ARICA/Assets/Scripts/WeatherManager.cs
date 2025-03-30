@@ -31,6 +31,7 @@ public class WeatherManager : MonoBehaviour
             weatherToggleButton.onClick.AddListener(CycleWeather);
 
         UpdateWeatherButtonLabel();
+
     }
 
     void CycleWeather()
@@ -50,20 +51,15 @@ public class WeatherManager : MonoBehaviour
 
         if (batteryScript != null && batteryScript.tilesPrefab != null)
         {
-            Transform snow = batteryScript.tilesPrefab.transform.Find("Snow");
+            Transform t = batteryScript.tilesPrefab.transform;
+
+            // Toggle Snow visuals
+            Transform snow = t.Find("Snow");
             if (snow != null)
-            {
                 snow.gameObject.SetActive(currentWeather == WeatherType.Snow);
-                Debug.Log("Snow GameObject toggled based on weather.");
-            }
-            else
-            {
-                Debug.LogWarning("Snow GameObject not found under tilesPrefab.");
-            }
-        }
-        else
-        {
-            Debug.LogWarning("tilesPrefab is null in WeatherManager.");
+
+            // Toggle visual indicators
+            UpdateVisualIndicators(t);
         }
     }
 
@@ -73,29 +69,22 @@ public class WeatherManager : MonoBehaviour
         {
             weatherButtonLabel.text = currentWeather.ToString();
         }
-        else
-        {
-            Debug.LogWarning("Weather button TMP_Text component is missing.");
-        }
     }
 
     void ShowWeatherPopup(WeatherType weather)
     {
         if (weatherPopupTitleText == null || weatherPopupDescriptionText == null || weatherPopupCanvasGroup == null)
-        {
-            Debug.LogWarning("Weather popup components are not assigned.");
             return;
-        }
 
         switch (weather)
         {
             case WeatherType.Clear:
                 weatherPopupTitleText.text = "Clear Weather";
-                weatherPopupDescriptionText.text = "Normal conditions. No weather impact.";
+                weatherPopupDescriptionText.text = "Normal conditions. Solar panels are more efficient, batteries are charging faster.";
                 break;
             case WeatherType.Stormy:
                 weatherPopupTitleText.text = "Stormy Weather";
-                weatherPopupDescriptionText.text = "Power lines fail earlier, limited data flow.";
+                weatherPopupDescriptionText.text = "Solar Panels are less effective, but Wind generation is more efficient, batteries remain at standard performance.";
                 break;
             case WeatherType.Snow:
                 weatherPopupTitleText.text = "Snowy Weather";
@@ -111,8 +100,7 @@ public class WeatherManager : MonoBehaviour
     {
         weatherPopupCanvasGroup.alpha = 1f;
         weatherPopupCanvasGroup.gameObject.SetActive(true);
-
-        yield return new WaitForSeconds(2f);
+        yield return new WaitForSeconds(5f);
 
         float duration = 1f;
         float startAlpha = 1f;
@@ -126,5 +114,61 @@ public class WeatherManager : MonoBehaviour
 
         weatherPopupCanvasGroup.alpha = 0f;
         weatherPopupCanvasGroup.gameObject.SetActive(false);
+    }
+
+    void UpdateVisualIndicators(Transform t)
+    {
+        Transform plusGroup = t.Find("PlusMinus");
+        if (plusGroup == null)
+        {
+            Debug.LogWarning("[Indicators] 'PlusMinus' group not found!");
+            return;
+        }
+
+        void SetActive(params string[] names)
+        {
+            foreach (Transform child in plusGroup)
+            {
+                bool shouldBeActive = false;
+                foreach (string name in names)
+                {
+                    if (child.name == name)
+                    {
+                        shouldBeActive = true;
+                        break;
+                    }
+                }
+                child.gameObject.SetActive(shouldBeActive);
+            }
+        }
+
+        switch (currentWeather)
+        {
+            case WeatherType.Clear:
+                SetActive(
+                    "Solar_Plus", "Solar_Plus2",
+                    "Wind_Plus",
+                    "Batteries_Plus", "Batteries_Plus2"
+                );
+                break;
+
+            case WeatherType.Stormy:
+                SetActive(
+                    "Solar_Minus",
+                    "Wind_Plus", "Wind_Plus2",
+                    "Batteries_Plus"
+                );
+                break;
+
+            case WeatherType.Snow:
+                SetActive(
+                    "Solar_Minus", "Solar_Minus2",
+                    "Wind_Plus",
+                    "Batteries_Minus", "Batteries_Minus2"
+                );
+                break;
+        }
+
+        Debug.Log($"[Indicators] Updated visuals for {currentWeather}");
     }
 }
