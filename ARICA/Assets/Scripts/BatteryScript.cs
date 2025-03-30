@@ -1,8 +1,8 @@
 using UnityEngine;
 using System.Collections;
 using UnityEngine.UI;
-using UnityEngine.XR.Interaction.Toolkit.Samples.StarterAssets;
 using TMPro;
+using UnityEngine.XR.Interaction.Toolkit.Samples.StarterAssets;
 
 public class BatteryScript : MonoBehaviour
 {
@@ -35,14 +35,14 @@ public class BatteryScript : MonoBehaviour
         if (objectSpawner != null)
         {
             objectSpawner.objectSpawned += OnTilesPrefabSpawned;
+           // startStopButton.onClick.AddListener(ToggleTimer);
+           // resetButton.onClick.AddListener(ResetBattery);
         }
         else
         {
-            Debug.LogError("ObjectSpawner is not assigned in the Inspector!");
+            Debug.Log("ObjectSpawner is not assigned in the Inspector!");
         }
 
-        startStopButton.onClick.AddListener(ToggleTimer);
-        resetButton.onClick.AddListener(ResetBattery);
     }
 
     public void OnDisable()
@@ -171,7 +171,7 @@ public class BatteryScript : MonoBehaviour
 
     public void Start()
     {
-        UpdateStartStopButton();
+        // UpdateStartStopButton();
 
         if (batterySlider != null)
         {
@@ -558,7 +558,7 @@ public class BatteryScript : MonoBehaviour
         }
         else
         {
-            Debug.LogWarning("Start/Stop button or text component is missing!");
+            Debug.Log("Start/Stop button or text component is missing!");
         }
     }
     public string FormatTime(float time)
