@@ -2893,6 +2893,11 @@ PrefabInstance:
       propertyPath: m_Name
       value: PeopleController
       objectReference: {fileID: 0}
+    - target: {fileID: 6764885567396364589, guid: 1ef90d5131ea1c04ca715227b3cfae41,
+        type: 3}
+      propertyPath: peopleToggleButton
+      value: 
+      objectReference: {fileID: 441509234}
     - target: {fileID: 8900113354853629251, guid: 1ef90d5131ea1c04ca715227b3cfae41,
         type: 3}
       propertyPath: m_LocalPosition.x
@@ -2960,6 +2965,11 @@ PrefabInstance:
         type: 3}
       propertyPath: m_Name
       value: PeopleButton
+      objectReference: {fileID: 0}
+    - target: {fileID: 7196060660158192260, guid: a8c814baf63d32741b5cca82f2a83639,
+        type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.size
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 7196060660158192260, guid: a8c814baf63d32741b5cca82f2a83639,
         type: 3}
