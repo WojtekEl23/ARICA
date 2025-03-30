@@ -1008,7 +1008,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 83eabfe673263a445972586e5d8b56ee, type: 2}
+  - {fileID: 2100000, guid: 0ea51fdd7dee9d440903bb4fcfd74446, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -2031,8 +2031,8 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: -2093408882594696086, guid: d7f975976c9196244ad39fbc3a82164c, type: 3}
-  - {fileID: 1523010079911619642, guid: d7f975976c9196244ad39fbc3a82164c, type: 3}
+  - {fileID: 2100000, guid: d755ee633c8baed4eb867f6ebb4846b3, type: 2}
+  - {fileID: 2100000, guid: d755ee633c8baed4eb867f6ebb4846b3, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -2066,8 +2066,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a4c4e37fabeebc14281be427c1c05eb2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  buildingName: Non-Renewable
-  buildingDescription: Non-renewable section
+  buildingName: Power Station
+  buildingDescription: This Power section is where power is processed and stored
+    in the batteries; this area outputs power to the rest of the city and is crucial
+    for the rest of the model to operate smoothly.
 --- !u!64 &4113113252659206361
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -15206,7 +15208,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: -2093408882594696086, guid: d7f975976c9196244ad39fbc3a82164c, type: 3}
+  - {fileID: 2100000, guid: 146188a2adc734748b753b971bb3eab3, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -15240,8 +15242,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a4c4e37fabeebc14281be427c1c05eb2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  buildingName: Renewable
-  buildingDescription: 'This section '
+  buildingName: Renewable Power
+  buildingDescription: The power generation tile is responsible for generating power
+    and sending it to the batteries; if this fails, the city will rely on batteries.
 --- !u!64 &8843904654259626079
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -15610,8 +15613,8 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: -2093408882594696086, guid: d7f975976c9196244ad39fbc3a82164c, type: 3}
-  - {fileID: 1523010079911619642, guid: d7f975976c9196244ad39fbc3a82164c, type: 3}
+  - {fileID: 2100000, guid: cfb3ea7b5cf62db47a5653ad49a7d4f2, type: 2}
+  - {fileID: 2100000, guid: d755ee633c8baed4eb867f6ebb4846b3, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -15667,8 +15670,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a4c4e37fabeebc14281be427c1c05eb2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  buildingName: Data
-  buildingDescription: Data section
+  buildingName: Industry
+  buildingDescription: The Industry section, This section contains buildings such
+    as warehouses and factories. The section also includes a data centre that's responsible
+    for sending data around the city.
 --- !u!114 &9157925594571337047
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -15869,7 +15874,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: -2093408882594696086, guid: d7f975976c9196244ad39fbc3a82164c, type: 3}
+  - {fileID: 2100000, guid: 71db5a027abbcbc49af189be940ee1f7, type: 2}
   - {fileID: 1523010079911619642, guid: d7f975976c9196244ad39fbc3a82164c, type: 3}
   m_StaticBatchInfo:
     firstSubMesh: 0
@@ -15905,7 +15910,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   buildingName: Hospital
-  buildingDescription: Has a backup generator
+  buildingDescription: The hospital is obviously a crucial building; if the power
+    grid fails, the hospital will run on a backup generator for a limited amount
+    of time.
 --- !u!64 &4267672429931269275
 MeshCollider:
   m_ObjectHideFlags: 0
