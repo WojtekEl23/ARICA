@@ -176,6 +176,10 @@ public class CityInteractionManager : MonoBehaviour
         infoPanel.SetActive(false);
         isZoomedIn = false;
         cityGrabInteractable.enabled = true;
+        if (batteryUI != null && currentMode == CityInteractionMode.Default && buildingsAreReady)
+        {
+            batteryUI.SetActive(true);
+        }
     }
 
     void ShowModeInfoPopup(CityInteractionMode mode)
