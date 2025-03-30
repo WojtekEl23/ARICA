@@ -1,17 +1,23 @@
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
-using System.Collections.Generic;
 
 public class AccessibilityMode : MonoBehaviour
 {
     [Header("Accessibility Colors")]
     public Color accessibleTextColor = Color.black;
-    public Color accessibleButtonColor = new Color(0.15f, 0.15f, 0.15f); 
+    public Color accessibleButtonColor = new Color(0.15f, 0.15f, 0.15f);
     public Color accessibleIconColor = Color.white;
 
+    [Header("Accessibility State")]
     public bool isAccessibilityOn = false;
+
+    [Header("Root UI Object")]
     public GameObject rootUI;
+
+    [Header("Exclude From Accessibility")]
+    public GameObject[] excludedObjects; 
 
     private Dictionary<TMP_Text, Color> originalTextColors = new();
     private Dictionary<Image, Color> originalImageColors = new();
@@ -25,7 +31,6 @@ public class AccessibilityMode : MonoBehaviour
             return;
         }
 
-       
         foreach (var text in rootUI.GetComponentsInChildren<TMP_Text>(true))
         {
             originalTextColors[text] = text.color;
@@ -48,15 +53,17 @@ public class AccessibilityMode : MonoBehaviour
 
         isAccessibilityOn = !isAccessibilityOn;
 
+        // --- TEXTS ---
         foreach (var text in originalTextColors.Keys)
         {
-            if (text == null) continue;
+            if (text == null || IsInExcludedObjects(text.gameObject)) continue;
             text.color = isAccessibilityOn ? accessibleTextColor : originalTextColors[text];
         }
 
+        // --- IMAGES ---
         foreach (var img in originalImageColors.Keys)
         {
-            if (img == null || IsUIPanel(img)) continue;
+            if (img == null || IsUIPanel(img) || IsInExcludedObjects(img.gameObject)) continue;
 
             if (IsIcon(img))
                 img.color = isAccessibilityOn ? accessibleIconColor : originalImageColors[img];
@@ -64,9 +71,10 @@ public class AccessibilityMode : MonoBehaviour
                 img.color = isAccessibilityOn ? accessibleButtonColor : originalImageColors[img];
         }
 
+        // --- BUTTONS ---
         foreach (var btn in originalButtonColors.Keys)
         {
-            if (btn == null) continue;
+            if (btn == null || IsInExcludedObjects(btn.gameObject)) continue;
             btn.colors = isAccessibilityOn ? CreateColorBlock(accessibleButtonColor) : originalButtonColors[btn];
         }
 
@@ -87,7 +95,7 @@ public class AccessibilityMode : MonoBehaviour
 
     private ColorBlock CreateColorBlock(Color c)
     {
-        ColorBlock cb = new ColorBlock
+        return new ColorBlock
         {
             colorMultiplier = 1,
             fadeDuration = 0.1f,
@@ -97,6 +105,18 @@ public class AccessibilityMode : MonoBehaviour
             selectedColor = c,
             disabledColor = c
         };
-        return cb;
+    }
+
+    private bool IsInExcludedObjects(GameObject obj)
+    {
+        if (excludedObjects == null || excludedObjects.Length == 0) return false;
+
+        foreach (var excluded in excludedObjects)
+        {
+            if (excluded != null && obj.transform.IsChildOf(excluded.transform))
+                return true;
+        }
+
+        return false;
     }
 }
