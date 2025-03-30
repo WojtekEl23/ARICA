@@ -6,7 +6,7 @@ using TMPro;
 
 public class BatteryScript : MonoBehaviour
 {
-    public ObjectSpawner objectSpawner; 
+    public ObjectSpawner objectSpawner;
     public GameObject tilesPrefab;
     public Button startStopButton;
     public Button resetButton;
@@ -31,7 +31,7 @@ public class BatteryScript : MonoBehaviour
 
     public void OnEnable()
     {
-       
+
         if (objectSpawner != null)
         {
             objectSpawner.objectSpawned += OnTilesPrefabSpawned;
@@ -58,7 +58,6 @@ public class BatteryScript : MonoBehaviour
 
     public void OnTilesPrefabSpawned(GameObject spawnedObject)
     {
-
         tilesPrefab = spawnedObject;
         modelWasPresent = true;
 
@@ -109,10 +108,12 @@ public class BatteryScript : MonoBehaviour
                 Debug.LogWarning("DataLines object not found or DataLineToggle is missing!");
             }
         }
+
         if (batteryUI != null)
         {
             batteryUI.SetActive(true);
         }
+        StartCoroutine(DelayedBatteryCheck());
 
         CyberAttackTrigger attackTrigger = FindObjectOfType<CyberAttackTrigger>();
         if (attackTrigger != null)
@@ -120,14 +121,13 @@ public class BatteryScript : MonoBehaviour
             attackTrigger.AssignBatteryScript(this);
             Debug.Log("BatteryScript assigned to CyberAttackTrigger.");
         }
+
         BatteryFailureTrigger failureTrigger = FindObjectOfType<BatteryFailureTrigger>();
         if (failureTrigger != null)
         {
             failureTrigger.AssignBatteryScript(this);
             Debug.Log("BatteryScript assigned to BatteryFailureTrigger.");
         }
-
-
     }
 
     public void ShowLastDottedLines()
@@ -171,7 +171,6 @@ public class BatteryScript : MonoBehaviour
 
     public void Start()
     {
-        ResetBattery();
         UpdateStartStopButton();
 
         if (batterySlider != null)
@@ -182,43 +181,47 @@ public class BatteryScript : MonoBehaviour
 
             batterySlider.onValueChanged.AddListener(OnSliderValueChanged);
         }
+
         if (tilesPrefab != null)
         {
             modelWasPresent = true;
             if (batteryUI != null) batteryUI.SetActive(true);
+            if (AllBatteryBlocksHidden())
+            {
+                StartCoroutine(FillBatteryOverTime());
+            }
+            else
+            {
+                ResetBattery();
+            }
         }
         else
         {
             modelWasPresent = false;
             if (batteryUI != null) batteryUI.SetActive(false);
         }
-
-        
     }
 
-   public void Update()
+    public void Update()
     {
         if (timerLabel != null)
         {
             string current = FormatTime(timer);
             timerLabel.text = $"{current}";
-           
         }
-      
-        
 
         if (tilesPrefab == null && modelWasPresent)
         {
             modelWasPresent = false;
             if (batteryUI != null) batteryUI.SetActive(false);
-            Debug.Log("Model destroyed � hiding UI.");
+            Debug.Log("Model destroyed — hiding UI.");
         }
 
         if (tilesPrefab != null && !modelWasPresent)
         {
             modelWasPresent = true;
             if (batteryUI != null) batteryUI.SetActive(true);
-            Debug.Log("Model present � showing UI.");
+            Debug.Log("Model present — showing UI.");
         }
 
         if (timerRunning)
@@ -226,15 +229,33 @@ public class BatteryScript : MonoBehaviour
             float depletionRate = WeatherManager.CurrentWeather == WeatherType.Snow ? 2f : 1f;
             timer += Time.deltaTime * depletionRate;
 
-
             if (!sliderBeingDragged)
             {
                 batterySlider.value = timer;
             }
 
-            if (currentBlockIndex < colorNames.Length && timer >= (currentBlockIndex + 1) * colorInterval)
+            if (timer < 5f)
             {
-                RemoveBlock();
+                int fillIndex = Mathf.FloorToInt(timer);
+
+                for (int i = 0; i <= fillIndex && i < colorNames.Length; i++)
+                {
+                    string group = colorNames[colorNames.Length - 1 - i] + "_Slots";
+                    Transform slotGroup = tilesPrefab.transform.Find(group);
+                    if (slotGroup != null)
+                    {
+                        foreach (Transform slot in slotGroup)
+                            slot.gameObject.SetActive(true);
+                    }
+                }
+            }
+
+            if (timer >= 5f)
+            {
+                if (currentBlockIndex < colorNames.Length && timer >= 5f + (currentBlockIndex + 1) * colorInterval)
+                {
+                    RemoveBlock();
+                }
             }
 
             if (timer >= 25f) TurnOffLights(garageLights, "Garage");
@@ -244,10 +265,7 @@ public class BatteryScript : MonoBehaviour
             if (timer >= 24f) StopDataLineMovement();
             if (timer >= 25f) ShowLastDottedLines();
             if (timer >= 45f) StopBackupDottedLineMovement();
-
-           
         }
-      
     }
 
     public void StopDataLineMovement()
@@ -351,7 +369,7 @@ public class BatteryScript : MonoBehaviour
 
     public void UpdateSceneFromTime()
     {
-        
+
         currentBlockIndex = Mathf.FloorToInt(timer / colorInterval);
 
         for (int i = 0; i < colorNames.Length; i++)
@@ -369,12 +387,12 @@ public class BatteryScript : MonoBehaviour
             }
         }
 
-       
+
         if (garageLights != null) garageLights.SetActive(timer < 25f);
         if (hospitalLights != null) hospitalLights.SetActive(timer < 45f);
         if (dataCentreLights != null) dataCentreLights.SetActive(timer < 27f);
 
-        
+
         if (dataLinesParent != null)
         {
             bool move = timer < 24f;
@@ -386,7 +404,7 @@ public class BatteryScript : MonoBehaviour
             }
         }
 
-        
+
         if (powerLineToggle?.linesParent != null)
         {
             foreach (Transform line in powerLineToggle.linesParent.transform)
@@ -474,7 +492,7 @@ public class BatteryScript : MonoBehaviour
         batterySlider.minValue = 0f;
         batterySlider.maxValue = 45f;
         UpdateStartStopButton();
-        
+
     }
     public void OnSliderValueChanged(float value)
     {
@@ -554,5 +572,80 @@ public class BatteryScript : MonoBehaviour
         TurnOffLights(garageLights, "Garage");
         TurnOffLights(dataCentreLights, "Data Centre");
         TurnOffLights(hospitalLights, "Hospital");
+    }
+    public void HideAllBatteryBlocks()
+    {
+        if (tilesPrefab == null)
+        {
+            Debug.LogWarning("tilesPrefab is null — can't hide battery blocks.");
+            return;
+        }
+
+        foreach (string color in colorNames)
+        {
+            Transform slotGroup = tilesPrefab.transform.Find(color + "_Slots");
+            if (slotGroup != null)
+            {
+                foreach (Transform slot in slotGroup)
+                {
+                    slot.gameObject.SetActive(false);
+                }
+            }
+        }
+
+        Debug.Log("Battery blocks hidden — visual empty only.");
+    }
+    private bool AllBatteryBlocksHidden()
+    {
+        foreach (string color in colorNames)
+        {
+            Transform slotGroup = tilesPrefab.transform.Find(color + "_Slots");
+            if (slotGroup != null)
+            {
+                foreach (Transform slot in slotGroup)
+                {
+                    if (slot.gameObject.activeSelf)
+                        return false;
+                }
+            }
+        }
+        return true;
+    }
+    private IEnumerator FillBatteryOverTime()
+    {
+        Debug.Log("Starting battery fill over time...");
+
+        for (int i = colorNames.Length - 1; i >= 0; i--)
+        {
+            string groupName = colorNames[i] + "_Slots";
+            Transform group = tilesPrefab.transform.Find(groupName);
+
+            if (group != null)
+            {
+                foreach (Transform slot in group)
+                {
+                    slot.gameObject.SetActive(true);
+                }
+            }
+
+            Debug.Log("Enabled: " + groupName);
+            yield return new WaitForSeconds(1f);
+        }
+
+        Debug.Log("Battery fully filled over time.");
+    }
+    private IEnumerator DelayedBatteryCheck()
+    {
+        yield return null;
+
+        if (AllBatteryBlocksHidden())
+        {
+            Debug.Log("Battery is empty — starting visual fill.");
+            StartCoroutine(FillBatteryOverTime());
+        }
+        else
+        {
+            Debug.Log("Battery not empty — skipping fill.");
+        }
     }
 }
