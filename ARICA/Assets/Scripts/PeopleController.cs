@@ -27,6 +27,7 @@ public class PeopleController : MonoBehaviour
         }
     }
 
+
     void TogglePeopleVisibility(bool isVisible)
     {
         if (peopleGroup != null)
