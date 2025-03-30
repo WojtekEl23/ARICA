@@ -23,6 +23,9 @@ public class WeatherManager : MonoBehaviour
 
     private WeatherType currentWeather = WeatherType.Clear;
 
+    private GameObject rainEffect;
+    private GameObject snowEffect;
+
     void Start()
     {
         CurrentWeather = currentWeather;
@@ -32,6 +35,8 @@ public class WeatherManager : MonoBehaviour
 
         UpdateWeatherButtonLabel();
 
+        TryFindWeatherEffects();
+        ToggleWeatherEffects(currentWeather);
     }
 
     void CycleWeather()
@@ -49,18 +54,55 @@ public class WeatherManager : MonoBehaviour
         UpdateWeatherButtonLabel();
         ShowWeatherPopup(currentWeather);
 
+        TryFindWeatherEffects();
+        ToggleWeatherEffects(currentWeather);
+
         if (batteryScript != null && batteryScript.tilesPrefab != null)
         {
             Transform t = batteryScript.tilesPrefab.transform;
 
-            // Toggle Snow visuals
             Transform snow = t.Find("Snow");
             if (snow != null)
                 snow.gameObject.SetActive(currentWeather == WeatherType.Snow);
 
-            // Toggle visual indicators
             UpdateVisualIndicators(t);
         }
+    }
+
+    void TryFindWeatherEffects()
+    {
+        if (batteryScript?.tilesPrefab == null) return;
+
+        Transform parent = batteryScript.tilesPrefab.transform;
+
+        if (rainEffect == null)
+        {
+            Transform rain = parent.Find("RainEffect");
+            if (rain != null)
+            {
+                rainEffect = rain.gameObject;
+                Debug.Log("[WeatherManager] Found RainEffect.");
+            }
+        }
+
+        if (snowEffect == null)
+        {
+            Transform snow = parent.Find("SnowEffect");
+            if (snow != null)
+            {
+                snowEffect = snow.gameObject;
+                Debug.Log("[WeatherManager] Found SnowEffect.");
+            }
+        }
+    }
+
+    void ToggleWeatherEffects(WeatherType weather)
+    {
+        if (rainEffect != null)
+            rainEffect.SetActive(weather == WeatherType.Stormy);
+
+        if (snowEffect != null)
+            snowEffect.SetActive(weather == WeatherType.Snow);
     }
 
     void UpdateWeatherButtonLabel()
