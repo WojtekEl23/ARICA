@@ -555,4 +555,26 @@ public class BatteryScript : MonoBehaviour
         TurnOffLights(dataCentreLights, "Data Centre");
         TurnOffLights(hospitalLights, "Hospital");
     }
+    public void HideAllBatteryBlocks()
+    {
+        if (tilesPrefab == null)
+        {
+            Debug.LogWarning("tilesPrefab is null — can't hide battery blocks.");
+            return;
+        }
+
+        foreach (string color in colorNames)
+        {
+            Transform slotGroup = tilesPrefab.transform.Find(color + "_Slots");
+            if (slotGroup != null)
+            {
+                foreach (Transform slot in slotGroup)
+                {
+                    slot.gameObject.SetActive(false);
+                }
+            }
+        }
+
+        Debug.Log("Battery blocks hidden — visual empty only.");
+    }
 }
