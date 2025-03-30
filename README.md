@@ -1,4 +1,4 @@
-# ARICA – Augmented Reality Interactive City Application
+# ARICA – Augmented Reality Information Companion Application
 
 ## Overview
 
