@@ -1,93 +1,205 @@
-# A.R.I.C.A - Large Team Project
+# ARICA – Augmented Reality Interactive City Application
 
+## Overview
 
+ARICA is a mobile AR experience designed to simulate smart city infrastructure behaviour under various scenarios. The application allows users to switch between Default, Free Mode, and Info Mode, each offering unique interactive features. It demonstrates power grid behaviour, data line movement, and disruption triggers like cyberattacks or power failures. The user interface includes clear, accessible buttons for controlling the simulation.
 
-## Getting started
+This Unity-based project uses the XR Interaction Toolkit for AR functionality and is structured with modular scripts that separate logic concerns such as scenario control, visual effects, user input, and accessibility.
 
-To make it easy for you to get started with GitLab, here's a list of recommended next steps.
+Built using Unity 6 Editor Version 6000.0.36f1
 
-Already a pro? Just edit this README.md and make it your own. Want to make it easy? [Use the template at the bottom](#editing-this-readme)!
+---
 
-## Add your files
+## Key Features
 
-- [ ] [Create](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#create-a-file) or [upload](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#upload-a-file) files
-- [ ] [Add files using the command line](https://docs.gitlab.com/ee/gitlab-basics/add-file.html#add-a-file-using-the-command-line) or push an existing Git repository with the following command:
+- **Smart City Simulation** – Observe how buildings and systems react during power or data failures.
+- **AR Integration** – Visualise systems on physical surfaces using mobile AR.
+- **Scenario Modes** – Switch between guided simulation, interactive disaster mode, and info-based mode.
+- **Accessibility Support** – Toggle accessibility options to support a wider audience.
+- **Battery UI & Timer** – Control battery energy flow with responsive start/stop/reset functionality.
+- **Tap-Based Triggers** – Interact with buildings to simulate cyberattacks or electrical disruptions.
+
+---
+
+## Getting Started
+
+### Prerequisites
+
+- Unity 2022.3 LTS or newer
+- Unity XR Interaction Toolkit (v3.0.6 or later)
+- AR Foundation
+- ARKit/ARCore Plugin (based on device)
+
+### Installation
+
+1. Clone this repository:
+   ```bash
+   git clone https://git.cardiff.ac.uk/<your-userID>/arica-large-team-project.git
+   ```
+
+2. Open the project using Unity Hub.
+
+3. Ensure the following packages are added via the Package Manager:
+   - AR Foundation
+   - ARKit XR Plugin (for iOS)
+   - ARCore XR Plugin (for Android)
+   - XR Interaction Toolkit (min. 3.0.6)
+
+4. Open the main scene:
+   ```
+   Assets/Scenes/ARICA_WORKING_SCENE.unity
+   ```
+
+---
+
+## Core Scripts
+
+- **BatteryScript.cs** – Central logic for powering data lines, controlling lights, and updating the battery UI. This script is the core controller reused across scenario scripts.
+
+- **CyberAttackTrigger.cs / BatteryFailureTrigger.cs** – These scripts interact with the BatteryScript to simulate attacks or failures that influence power and data lines.
+
+- **CityInteractionManager.cs** – Controls how users interact with the city model based on the current mode (Default, Info, or Free). It manages zooming, tapping, info popups, and enabling/disabling selection.
+
+- **Scenario Selector / ToggleMenuController.cs** – UI controllers that let the user switch between simulation modes.
+
+- **SettingsButtonHandler.cs / AccessibilityMode.cs** – Handles the settings toggle and activates accessibility options such as colour changes or visibility toggles.
+
+- **PowerLineManager.cs / DataLineManager.cs / LightManager.cs** – Handle the animation and behaviour of power/data lines and building lights.
+
+- **PeopleController.cs** – Controls character animations and visibility in the simulation.
+
+- **ARSessionRestter.cs / PlaneResetter.cs** – Reset helpers for resetting tracking or cleaning plane anchors during session reinitialisation.
+
+---
+
+## How to Use
+
+1. Deploy to a mobile device and point the camera at a flat surface to place the model.
+2. Tap the **Settings** icon to access accessibility features.
+3. Use the **Scenario Selector** to choose a mode:
+   - **Default Mode** – A pre-defined guided scenario.
+   - **Free Mode** – Tap on buildings like the factory or data centre to simulate disruptions.
+   - **Info Mode** – Tap buildings to view their role and description.
+4. Control energy flow with the **Start/Stop** and **Reset** buttons.
+5. Watch how the infrastructure responds to simulated failures in real-time.
+6. If raycasting is dysfunctional, go to settings panel and press the reset Raycast button.
+
+### Build Instructions
+
+1. Go to `File > Build Settings`.
+2. Select the appropriate platform:
+   - Android: Select **Android** and click **Switch Platform**.
+   - iOS: Select **iOS** and click **Switch Platform**.
+3. Ensure `ARICA_WORKING_SCENE` is added to **Scenes In Build**.
+4. Set the Player Settings:
+   - Company Name, Product Name
+   - Minimum API level (Android) or Target OS (iOS)
+   - Orientation: Portrait
+5. Connect your device and click **Build and Run**.
+
+---
+
+## Testing
+
+This project includes PlayMode unit tests that cover:
+
+- BatteryScript logic (timer, UI updates, light control)
+- Trigger timing for cyberattacks and battery failures
+- Reset and reactivation flows for UI and energy
+
+### Running the Tests
+
+1. Open Unity Test Runner:  
+   `Window > General > Test Runner`
+
+2. Switch to the **PlayMode** tab.
+
+3. Click **Run All**.
+
+---
+
+## File Structure
 
 ```
-cd existing_repo
-git remote add origin https://git.cardiff.ac.uk/c22114006/arica-large-team-project.git
-git branch -M main
-git push -uf origin main
+ARICA/
+└── Assets/
+    ├── Images/                    # Image assets used in UI or scene
+    ├── Imports/                   # External assets or Unity packages
+    ├── Materials/                 # Materials for models and UI
+    ├── MobileARTemplateAssets/    # Assets from Unity's AR template
+    ├── Prefabs/                   # Prefabricated GameObjects (e.g., UI, city model)
+    ├── Resources/                 # Runtime-loadable assets
+    ├── Samples/                   # XR Toolkit samples
+    ├── Scenes/                    # Unity scene files
+    ├── Scripts/                   # Project logic and core behaviour scripts
+    │   ├── UI/                    # UI control script for settingsPanel
+    │   ├── AccessibilityMode.cs
+    │   ├── BatteryFailureTrigger.cs   # Triggers power station attack scenario logic
+    │   ├── BatteryScript.cs           # Controls battery logic, lights, data, timing
+    │   ├── CityInteractionManager.cs  # Manages interaction modes and user input
+    │   ├── CyberAttackTrigger.cs      # Triggers cyberattack scenario logic
+    │   ├── FreeModeHandler.cs         # Handles Free Mode state and events
+    │   ├── SettingsButtonHandler.cs   # Toggles visibility of the settings menu
+    │   ├── ToggleMenuController.cs    # Manages radial toggle menus
+    ├── Settings/                 # Project-level settings and configs
+    ├── Tests/                    # PlayMode and unit tests
+    ├── TextMesh Pro/             # TMP fonts and resources
+    ├── XR/                       # XR Plugin management
+    └── XRI/                      # XR Interaction Toolkit prefabs and helpers
+
 ```
 
-## Integrate with your tools
+---
 
-- [ ] [Set up project integrations](https://git.cardiff.ac.uk/c22114006/arica-large-team-project/-/settings/integrations)
+## UI Design Notes
 
-## Collaborate with your team
+- The battery UI has been designed for mobile with enlarged, accessible buttons.
+- Use anchored positioning inside a Canvas set to `Scale With Screen Size` to ensure mobile responsiveness.
+- The UI supports toggling visibility when the settings menu is opened or closed.
+- Test UI scaling in Unity’s Game View using common phone presets like 1080x1920.
 
-- [ ] [Invite team members and collaborators](https://docs.gitlab.com/ee/user/project/members/)
-- [ ] [Create a new merge request](https://docs.gitlab.com/ee/user/project/merge_requests/creating_merge_requests.html)
-- [ ] [Automatically close issues from merge requests](https://docs.gitlab.com/ee/user/project/issues/managing_issues.html#closing-issues-automatically)
-- [ ] [Enable merge request approvals](https://docs.gitlab.com/ee/user/project/merge_requests/approvals/)
-- [ ] [Set auto-merge](https://docs.gitlab.com/ee/user/project/merge_requests/merge_when_pipeline_succeeds.html)
+---
 
-## Test and Deploy
+## Maintenance Notes
 
-Use the built-in continuous integration in GitLab.
+- All trigger logic routes back through `BatteryScript` for consistency.
+- Interaction modes are separated and controlled by `CityInteractionManager`.
+- Prefabs are used extensively; ensure any modifications are saved to avoid runtime inconsistencies.
+- If modifying any UI components, ensure references in the Inspector (e.g. buttons, sliders, TMP labels) are still assigned.
 
-- [ ] [Get started with GitLab CI/CD](https://docs.gitlab.com/ee/ci/quick_start/index.html)
-- [ ] [Analyze your code for known vulnerabilities with Static Application Security Testing (SAST)](https://docs.gitlab.com/ee/user/application_security/sast/)
-- [ ] [Deploy to Kubernetes, Amazon EC2, or Amazon ECS using Auto Deploy](https://docs.gitlab.com/ee/topics/autodevops/requirements.html)
-- [ ] [Use pull-based deployments for improved Kubernetes management](https://docs.gitlab.com/ee/user/clusters/agent/)
-- [ ] [Set up protected environments](https://docs.gitlab.com/ee/ci/environments/protected_environments.html)
+---
 
-***
+## Authors
 
-# Editing this README
+- **Wojciech Lewczuk**
+- **Alexander Simmons**
+- **Gustas Tamutis**
+- **Alexander Maher**
+- **Isaac Musinguzi**
 
-When you're ready to make this README your own, just edit this file and use the handy template below (or feel free to structure it however you want - this is just a starting point!). Thanks to [makeareadme.com](https://www.makeareadme.com/) for this template.
+Developed as part of the ARICA Large Team Project at Cardiff University.
 
-## Suggestions for a good README
+---
 
-Every project is different, so consider which of these sections apply to yours. The sections used in the template are suggestions for most open source projects. Also keep in mind that while a README can be too long and detailed, too long is better than too short. If you think your README is too long, consider utilizing another form of documentation rather than cutting out information.
+## Future Improvements
 
-## Name
-Choose a self-explaining name for your project.
+- Audio narration or voiceover for improved accessibility
+- Expand cyberattack and failure triggers to more buildings
+- Improved AR plane detection and snapping
+- Upgrade to Unity UI Toolkit for futureproof interfaces
+- Add sound effects and animations for immersive feedback
 
-## Description
-Let people know what your project can do specifically. Provide context and add a link to any reference visitors might be unfamiliar with. A list of Features or a Background subsection can also be added here. If there are alternatives to your project, this is a good place to list differentiating factors.
+---
 
-## Badges
-On some READMEs, you may see small images that convey metadata, such as whether or not all the tests are passing for the project. You can use Shields to add some to your README. Many services also have instructions for adding a badge.
+## Known Issues
 
-## Visuals
-Depending on what you are making, it can be a good idea to include screenshots or even a video (you'll frequently see GIFs rather than actual videos). Tools like ttygif can help, but check out Asciinema for a more sophisticated method.
+- Zoom function does not work when running on a mobile device, is functional only in PlayMode
+- On some Android devices, plane detection may take longer to initialise.
+- UI scaling may need minor adjustments on ultra-wide aspect ratios.
+- App takes a long time to start because of mesh intersecting in the main models prefab
 
-## Installation
-Within a particular ecosystem, there may be a common way of installing things, such as using Yarn, NuGet, or Homebrew. However, consider the possibility that whoever is reading your README is a novice and would like more guidance. Listing specific steps helps remove ambiguity and gets people to using your project as quickly as possible. If it only runs in a specific context like a particular programming language version or operating system or has dependencies that have to be installed manually, also add a Requirements subsection.
-
-## Usage
-Use examples liberally, and show the expected output if you can. It's helpful to have inline the smallest example of usage that you can demonstrate, while providing links to more sophisticated examples if they are too long to reasonably include in the README.
+---
 
 ## Support
-Tell people where they can go to for help. It can be any combination of an issue tracker, a chat room, an email address, etc.
 
-## Roadmap
-If you have ideas for releases in the future, it is a good idea to list them in the README.
-
-## Contributing
-State if you are open to contributions and what your requirements are for accepting them.
-
-For people who want to make changes to your project, it's helpful to have some documentation on how to get started. Perhaps there is a script that they should run or some environment variables that they need to set. Make these steps explicit. These instructions could also be useful to your future self.
-
-You can also document commands to lint the code or run tests. These steps help to ensure high code quality and reduce the likelihood that the changes inadvertently break something. Having instructions for running tests is especially helpful if it requires external setup, such as starting a Selenium server for testing in a browser.
-
-## Authors and acknowledgment
-Show your appreciation to those who have contributed to the project.
-
-## License
-For open source projects, say how it is licensed.
-
-## Project status
-If you have run out of energy or time for your project, put a note at the top of the README saying that development has slowed down or stopped completely. Someone may choose to fork your project or volunteer to step in as a maintainer or owner, allowing your project to keep going. You can also make an explicit request for maintainers.
+For issues or maintenance guidance, please contact the original development team or submit a ticket via your GitLab repository.
