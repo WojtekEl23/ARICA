@@ -62,7 +62,7 @@ public class BatteryScript : MonoBehaviour
         tilesPrefab = spawnedObject;
         modelWasPresent = true;
 
-       
+        FindObjectOfType<PeopleController>()?.SetTilesPrefab(spawnedObject);
 
         if (spawnedObject.name == "tiles configured(Clone)")
         {
