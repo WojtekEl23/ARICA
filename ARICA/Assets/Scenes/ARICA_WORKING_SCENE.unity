@@ -6394,6 +6394,9 @@ MonoBehaviour:
   titleText: {fileID: 901378767}
   descriptionText: {fileID: 1626679962}
   batteryUI: {fileID: 888645210}
+  modePopupTitleText: {fileID: 444751518}
+  modePopupDescriptionText: {fileID: 1077993441}
+  modePopupCanvasGroup: {fileID: 1870983629}
   selectionBoxDefault: {fileID: 0}
   selectionBoxInfo: {fileID: 0}
   selectionBoxFree: {fileID: 0}

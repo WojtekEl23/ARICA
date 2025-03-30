@@ -25,6 +25,11 @@ public class CityInteractionManager : MonoBehaviour
     public TMP_Text descriptionText;
     public GameObject batteryUI;
 
+    [Header("Interaction Mode Popup")]
+    public TMP_Text modePopupTitleText;
+    public TMP_Text modePopupDescriptionText;
+    public CanvasGroup modePopupCanvasGroup;
+
     [Header("Selection Box UI")]
     public GameObject selectionBoxDefault;
     public GameObject selectionBoxInfo;
@@ -173,12 +178,59 @@ public class CityInteractionManager : MonoBehaviour
         cityGrabInteractable.enabled = true;
     }
 
+    void ShowModeInfoPopup(CityInteractionMode mode)
+    {
+        if (modePopupTitleText == null || modePopupDescriptionText == null || modePopupCanvasGroup == null)
+            return;
+
+        switch (mode)
+        {
+            case CityInteractionMode.Default:
+                modePopupTitleText.text = "Default Mode";
+                modePopupDescriptionText.text = "Explore the city normally.";
+                break;
+            case CityInteractionMode.Info:
+                modePopupTitleText.text = "Info Mode";
+                modePopupDescriptionText.text = "Tap on buildings to view detailed information about them.";
+                break;
+            case CityInteractionMode.Free:
+                modePopupTitleText.text = "Free Mode";
+                modePopupDescriptionText.text = "Trigger interactive events like battery failures or cyber attacks by tapping the data centre or batteries.";
+                break;
+        }
+
+        StopAllCoroutines();
+        StartCoroutine(FadeModePopup());
+    }
+
+    IEnumerator FadeModePopup()
+    {
+        modePopupCanvasGroup.alpha = 1f;
+        modePopupCanvasGroup.gameObject.SetActive(true);
+        yield return new WaitForSeconds(5f);
+
+        float duration = 1f;
+        float startAlpha = 1f;
+
+        for (float t = 0; t < duration; t += Time.deltaTime)
+        {
+            float blend = 1 - (t / duration);
+            modePopupCanvasGroup.alpha = blend * startAlpha;
+            yield return null;
+        }
+
+        modePopupCanvasGroup.alpha = 0f;
+        modePopupCanvasGroup.gameObject.SetActive(false);
+    }
+
+
     public void SetInteractionMode(int modeIndex)
     {
         currentMode = (CityInteractionMode)modeIndex;
         Debug.Log("Mode set to: " + currentMode);
+        ShowModeInfoPopup(currentMode);
 
-        
+
         if (batteryUI != null)
             batteryUI.SetActive(buildingsAreReady && currentMode == CityInteractionMode.Default);
 
