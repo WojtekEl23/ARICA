@@ -29,6 +29,7 @@ Built using Unity 6 Editor Version 6000.0.36f1
 - Unity XR Interaction Toolkit (v3.0.6 or later)
 - AR Foundation
 - ARKit/ARCore Plugin (based on device)
+- ProBuilder (min. 6.0.5)
 
 ### Installation
 
