@@ -25,6 +25,10 @@ public class BatteryScript : MonoBehaviour
     private int currentBlockIndex = 0;
     private readonly string[] colorNames = { "Green", "Lime", "LightGreen", "LightRed", "Red" };
 
+    public Image iconImage;
+    public Sprite playCircle;
+    public Sprite stopCircle;
+
     public GameObject garageLights;
     public GameObject hospitalLights;
     public GameObject dataCentreLights;
@@ -176,7 +180,7 @@ public class BatteryScript : MonoBehaviour
         if (batterySlider != null)
         {
             batterySlider.minValue = 0f;
-            batterySlider.maxValue = 45f;
+            batterySlider.maxValue = 50f;
             batterySlider.value = 0f;
 
             batterySlider.onValueChanged.AddListener(OnSliderValueChanged);
@@ -224,7 +228,7 @@ public class BatteryScript : MonoBehaviour
             Debug.Log("Model present — showing UI.");
         }
 
-        if (timerRunning)
+        if (timerRunning && timer < 50f)
         {
             float depletionRate = WeatherManager.CurrentWeather == WeatherType.Snow ? 2f : 1f;
             timer += Time.deltaTime * depletionRate;
@@ -258,13 +262,14 @@ public class BatteryScript : MonoBehaviour
                 }
             }
 
-            if (timer >= 25f) TurnOffLights(garageLights, "Garage");
-            if (timer >= 45f) TurnOffLights(hospitalLights, "Hospital");
-            if (timer >= 27f) TurnOffLights(dataCentreLights, "Data Centre");
-            if (timer >= 28f) StopDottedLineMovement();
-            if (timer >= 24f) StopDataLineMovement();
-            if (timer >= 25f) ShowLastDottedLines();
-            if (timer >= 45f) StopBackupDottedLineMovement();
+            if (timer >= 30f) TurnOffLights(garageLights, "Garage");
+            if (timer >= 50f) TurnOffLights(hospitalLights, "Hospital");
+            if (timer >= 32f) TurnOffLights(dataCentreLights, "Data Centre");
+            if (timer >= 3f) StopPrimaryDottedLines();
+            if (timer >= 33f) StopDottedLineMovement();
+            if (timer >= 29f) StopDataLineMovement();
+            if (timer >= 30f) ShowLastDottedLines();
+            if (timer >= 50f) StopBackupDottedLineMovement();
         }
     }
 
@@ -473,6 +478,7 @@ public class BatteryScript : MonoBehaviour
         {
             StopBatteryTimer();
         }
+        UpdateStartStopButton();
     }
 
     public void StartBatteryTimer()
@@ -482,6 +488,20 @@ public class BatteryScript : MonoBehaviour
             timerRunning = true;
             Debug.Log("Battery depletion started.");
             UpdateStartStopButton();
+        }
+
+        if (tilesPrefab != null)
+        {
+            Transform failCross = tilesPrefab.transform.Find("FailCross");
+            if (failCross != null)
+            {
+                failCross.gameObject.SetActive(true);
+                Debug.Log("FailCross activated.");
+            }
+            else
+            {
+                Debug.LogWarning("FailCross not found in tilesPrefab!");
+            }
         }
     }
 
@@ -515,10 +535,14 @@ public class BatteryScript : MonoBehaviour
     {
         StopBatteryTimer();
 
-        if (tilesPrefab == null)
+        if (tilesPrefab != null)
         {
-            Debug.LogError("tilesPrefab is not assigned!");
-            return;
+            Transform failCross = tilesPrefab.transform.Find("FailCross");
+            if (failCross != null)
+            {
+                failCross.gameObject.SetActive(false);
+                Debug.Log("FailCross deactivated on reset.");
+            }
         }
 
         Debug.Log("Resetting all battery slots...");
@@ -552,15 +576,16 @@ public class BatteryScript : MonoBehaviour
     }
     public void UpdateStartStopButton()
     {
-        if (startStopButton != null && startStopButton.GetComponentInChildren<Text>() != null)
+        if (iconImage != null && playCircle != null && stopCircle != null)
         {
-            startStopButton.GetComponentInChildren<Text>().text = timerRunning ? "Stop" : "Start";
+            iconImage.sprite = timerRunning ? stopCircle : playCircle;
         }
         else
         {
-            Debug.Log("Start/Stop button or text component is missing!");
+            Debug.LogWarning("Icon image or sprites not assigned!");
         }
     }
+
     public string FormatTime(float time)
     {
         int minutes = Mathf.FloorToInt(time / 60f);
@@ -646,6 +671,25 @@ public class BatteryScript : MonoBehaviour
         else
         {
             Debug.Log("Battery not empty — skipping fill.");
+        }
+    }
+
+        public void StopPrimaryDottedLines()
+    {
+        if (powerLineToggle != null && powerLineToggle.linesParent != null)
+        {
+            foreach (Transform line in powerLineToggle.linesParent.transform)
+            {
+                if (line.name == "DottedLine" || line.name == "DottedLine2")
+                {
+                    Renderer lineRenderer = line.GetComponent<Renderer>();
+                    if (lineRenderer != null && lineRenderer.material.HasProperty("_Speed"))
+                    {
+                        lineRenderer.material.SetFloat("_Speed", 0f);
+                        Debug.Log($"Stopped primary movement for: {line.name}");
+                    }
+                }
+            }
         }
     }
 }
