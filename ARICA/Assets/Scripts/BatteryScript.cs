@@ -265,6 +265,7 @@ public class BatteryScript : MonoBehaviour
             if (timer >= 30f) TurnOffLights(garageLights, "Garage");
             if (timer >= 50f) TurnOffLights(hospitalLights, "Hospital");
             if (timer >= 32f) TurnOffLights(dataCentreLights, "Data Centre");
+            if (timer >= 3f) StopPrimaryDottedLines();
             if (timer >= 33f) StopDottedLineMovement();
             if (timer >= 29f) StopDataLineMovement();
             if (timer >= 30f) ShowLastDottedLines();
@@ -488,6 +489,20 @@ public class BatteryScript : MonoBehaviour
             Debug.Log("Battery depletion started.");
             UpdateStartStopButton();
         }
+
+        if (tilesPrefab != null)
+        {
+            Transform failCross = tilesPrefab.transform.Find("FailCross");
+            if (failCross != null)
+            {
+                failCross.gameObject.SetActive(true);
+                Debug.Log("FailCross activated.");
+            }
+            else
+            {
+                Debug.LogWarning("FailCross not found in tilesPrefab!");
+            }
+        }
     }
 
     public void StopBatteryTimer()
@@ -520,10 +535,14 @@ public class BatteryScript : MonoBehaviour
     {
         StopBatteryTimer();
 
-        if (tilesPrefab == null)
+        if (tilesPrefab != null)
         {
-            Debug.LogError("tilesPrefab is not assigned!");
-            return;
+            Transform failCross = tilesPrefab.transform.Find("FailCross");
+            if (failCross != null)
+            {
+                failCross.gameObject.SetActive(false);
+                Debug.Log("FailCross deactivated on reset.");
+            }
         }
 
         Debug.Log("Resetting all battery slots...");
@@ -652,6 +671,25 @@ public class BatteryScript : MonoBehaviour
         else
         {
             Debug.Log("Battery not empty — skipping fill.");
+        }
+    }
+
+        public void StopPrimaryDottedLines()
+    {
+        if (powerLineToggle != null && powerLineToggle.linesParent != null)
+        {
+            foreach (Transform line in powerLineToggle.linesParent.transform)
+            {
+                if (line.name == "DottedLine" || line.name == "DottedLine2")
+                {
+                    Renderer lineRenderer = line.GetComponent<Renderer>();
+                    if (lineRenderer != null && lineRenderer.material.HasProperty("_Speed"))
+                    {
+                        lineRenderer.material.SetFloat("_Speed", 0f);
+                        Debug.Log($"Stopped primary movement for: {line.name}");
+                    }
+                }
+            }
         }
     }
 }
