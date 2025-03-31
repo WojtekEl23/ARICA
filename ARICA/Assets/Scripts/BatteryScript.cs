@@ -180,7 +180,7 @@ public class BatteryScript : MonoBehaviour
         if (batterySlider != null)
         {
             batterySlider.minValue = 0f;
-            batterySlider.maxValue = 45f;
+            batterySlider.maxValue = 50f;
             batterySlider.value = 0f;
 
             batterySlider.onValueChanged.AddListener(OnSliderValueChanged);
@@ -228,7 +228,7 @@ public class BatteryScript : MonoBehaviour
             Debug.Log("Model present — showing UI.");
         }
 
-        if (timerRunning)
+        if (timerRunning && timer < 50f)
         {
             float depletionRate = WeatherManager.CurrentWeather == WeatherType.Snow ? 2f : 1f;
             timer += Time.deltaTime * depletionRate;
@@ -262,13 +262,13 @@ public class BatteryScript : MonoBehaviour
                 }
             }
 
-            if (timer >= 25f) TurnOffLights(garageLights, "Garage");
-            if (timer >= 45f) TurnOffLights(hospitalLights, "Hospital");
-            if (timer >= 27f) TurnOffLights(dataCentreLights, "Data Centre");
-            if (timer >= 28f) StopDottedLineMovement();
-            if (timer >= 24f) StopDataLineMovement();
-            if (timer >= 25f) ShowLastDottedLines();
-            if (timer >= 45f) StopBackupDottedLineMovement();
+            if (timer >= 30f) TurnOffLights(garageLights, "Garage");
+            if (timer >= 50f) TurnOffLights(hospitalLights, "Hospital");
+            if (timer >= 32f) TurnOffLights(dataCentreLights, "Data Centre");
+            if (timer >= 33f) StopDottedLineMovement();
+            if (timer >= 29f) StopDataLineMovement();
+            if (timer >= 30f) ShowLastDottedLines();
+            if (timer >= 50f) StopBackupDottedLineMovement();
         }
     }
 
